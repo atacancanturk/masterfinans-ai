@@ -1,3 +1,4 @@
+import MonthlyReportPanel from "../components/MonthlyReportPanel";
 import AiAssistantPanel from "../components/AiAssistantPanel";
 import DebtAssistantCard from "../components/DebtAssistantCard";
 import GoalPlannerCard from "../components/GoalPlannerCard";
@@ -88,12 +89,15 @@ function Dashboard({
                 <div className="mt-8">
                     <DebtAssistantCard financialData={financialData} />
                 </div>
-
-                <div className="mt-8">
+                <div id="ai-assistant" className="mt-8 scroll-mt-8">
                     <AiAssistantPanel financialData={financialData} />
                 </div>
 
                 <div className="mt-8">
+                    <MonthlyReportPanel financialData={financialData} />
+                </div>
+
+                <div id="financial-form" className="mt-8 scroll-mt-8">
                     <FinancialDataForm
                         financialData={financialData}
                         onUpdate={onUpdateFinancialData}

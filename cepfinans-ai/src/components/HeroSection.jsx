@@ -6,13 +6,13 @@ function HeroSection() {
             </p>
 
             <h2 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">
-                Understand your money, plan smarter, and improve your financial health.
+                Turn your financial data into clear, AI-powered decisions.
             </h2>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-                CepFinans-AI analyzes income, expenses, debts, and saving goals to
-                calculate a financial health score and generate personalized
-                recommendations with AI-powered agents.
+                CepFinans AI analyzes income, expenses, debts, and saving goals to calculate
+                a financial health score, detect risky spending patterns, and generate
+                personalized recommendations with Gemini-powered agents.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
@@ -20,15 +20,14 @@ function HeroSection() {
                     href="#dashboard"
                     className="rounded-xl bg-finwise-green px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-green-500/20 transition hover:bg-green-400"
                 >
-                    Start Analysis
+                    Open Dashboard
                 </a>
 
-
                 <a
-                    href="#dashboard"
+                    href="#ai-assistant"
                     className="rounded-xl border border-slate-700 px-6 py-3 font-semibold text-slate-200 transition hover:border-finwise-blue hover:text-finwise-blue"
                 >
-                    View Demo Flow
+                    Ask AI Assistant
                 </a>
             </div>
         </div>

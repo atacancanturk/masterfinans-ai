@@ -1,3 +1,4 @@
+import ProductHighlights from "../components/ProductHighlights";
 import Navbar from "../components/Navbar";
 import HeroSection from "../components/HeroSection";
 import DashboardPreview from "../components/DashboardPreview";
@@ -12,6 +13,8 @@ function Home({ financialData }) {
           <HeroSection />
           <DashboardPreview financialData={financialData} />
         </div>
+
+        <ProductHighlights />
       </section>
     </main>
   );

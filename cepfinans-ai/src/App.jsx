@@ -1,3 +1,4 @@
+import Footer from "./components/Footer";
 import { useState } from "react";
 import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
@@ -32,6 +33,7 @@ function App() {
         onUpdateFinancialData={handleFinancialDataUpdate}
         onResetFinancialData={handleResetFinancialData}
       />
+      <Footer />
     </>
   );
 }
