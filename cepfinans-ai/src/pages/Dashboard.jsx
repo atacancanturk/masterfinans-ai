@@ -1,3 +1,4 @@
+import GoalPlannerCard from "../components/GoalPlannerCard";
 import FinancialDataForm from "../components/FinancialDataForm";
 import ExpenseChart from "../components/ExpenseChart";
 import TopSpendingCard from "../components/TopSpendingCard";
@@ -72,6 +73,7 @@ function Dashboard({
                 </div>
 
                 <FinancialSummaryGrid financialData={financialData} />
+
                 <div className="mt-8 grid gap-5 xl:grid-cols-[2fr_1fr]">
                     <ExpenseChart financialData={financialData} />
 
@@ -79,14 +81,18 @@ function Dashboard({
                         <TopSpendingCard financialData={financialData} />
                         <RiskyCategoriesPanel financialData={financialData} />
                     </div>
+                </div>
 
-                    <div className="mt-8">
-                        <FinancialDataForm
-                            financialData={financialData}
-                            onUpdate={onUpdateFinancialData}
-                            onReset={onResetFinancialData}
-                        />
-                    </div>
+                <div className="mt-8">
+                    <GoalPlannerCard financialData={financialData} />
+                </div>
+
+                <div className="mt-8">
+                    <FinancialDataForm
+                        financialData={financialData}
+                        onUpdate={onUpdateFinancialData}
+                        onReset={onResetFinancialData}
+                    />
                 </div>
             </div>
         </section>
