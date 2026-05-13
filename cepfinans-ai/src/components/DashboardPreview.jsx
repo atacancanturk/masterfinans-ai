@@ -8,6 +8,13 @@ import {
   formatCurrency,
   formatPercentage,
 } from "../utils/financeCalculations";
+import {
+  calculateFinancialHealthScore,
+  getScoreLabel,
+  getScoreDescription,
+  getScoreBadgeClass,
+  getScoreTextClass,
+} from "../utils/scoreCalculator";
 
 function DashboardPreview({ financialData }) {
   const totalIncome = calculateTotalIncome(financialData);
@@ -16,17 +23,31 @@ function DashboardPreview({ financialData }) {
   const savingRate = calculateSavingRate(financialData);
   const debtRatio = calculateDebtRatio(financialData);
 
+  const financialHealthScore = calculateFinancialHealthScore(financialData);
+  const scoreLabel = getScoreLabel(financialHealthScore);
+  const scoreDescription = getScoreDescription(financialHealthScore);
+  const scoreBadgeClass = getScoreBadgeClass(financialHealthScore);
+  const scoreTextClass = getScoreTextClass(financialHealthScore);
+
   return (
     <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-2xl">
       <div className="mb-6 flex items-center justify-between">
         <div>
           <p className="text-sm text-finwise-muted">Financial Health</p>
-          <h3 className="text-3xl font-bold text-white">72 / 100</h3>
+          <h3 className={`text-3xl font-bold ${scoreTextClass}`}>
+            {financialHealthScore} / 100
+          </h3>
         </div>
 
-        <span className="rounded-full bg-finwise-green/10 px-4 py-2 text-sm font-semibold text-finwise-green">
-          Stable
+        <span
+          className={`rounded-full px-4 py-2 text-sm font-semibold ${scoreBadgeClass}`}
+        >
+          {scoreLabel}
         </span>
+      </div>
+
+      <div className="mb-6 rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+        <p className="text-sm leading-6 text-slate-300">{scoreDescription}</p>
       </div>
 
       <div className="space-y-4">
@@ -64,9 +85,11 @@ function DashboardPreview({ financialData }) {
       <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
         <p className="text-sm font-semibold text-finwise-blue">AI Insight</p>
         <p className="mt-2 text-sm leading-6 text-slate-300">
-          Your current saving rate is {formatPercentage(savingRate)} and your
-          debt payment ratio is {formatPercentage(debtRatio)}. CepFinans AI will
-          use these metrics to generate personalized financial recommendations.
+          Your financial health score is {financialHealthScore}/100 (
+          {scoreLabel}). Your current saving rate is{" "}
+          {formatPercentage(savingRate)} and your debt payment ratio is{" "}
+          {formatPercentage(debtRatio)}. CepFinans AI will use these metrics to
+          generate personalized financial recommendations.
         </p>
       </div>
     </div>
