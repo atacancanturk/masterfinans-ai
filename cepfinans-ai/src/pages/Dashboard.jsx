@@ -1,3 +1,4 @@
+import DebtAssistantCard from "../components/DebtAssistantCard";
 import GoalPlannerCard from "../components/GoalPlannerCard";
 import FinancialDataForm from "../components/FinancialDataForm";
 import ExpenseChart from "../components/ExpenseChart";
@@ -85,6 +86,10 @@ function Dashboard({
 
                 <div className="mt-8">
                     <GoalPlannerCard financialData={financialData} />
+                </div>
+
+                <div className="mt-8">
+                    <DebtAssistantCard financialData={financialData} />
                 </div>
 
                 <div className="mt-8">
