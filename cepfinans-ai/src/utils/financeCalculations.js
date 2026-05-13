@@ -128,3 +128,27 @@ export function formatCurrency(amount, currency = "TL") {
 export function formatPercentage(value) {
   return `${value.toFixed(1)}%`;
 }
+
+export function formatCategoryName(category) {
+  const categoryNames = {
+    rent: "Rent",
+    groceries: "Groceries",
+    transportation: "Transportation",
+    bills: "Bills",
+    entertainment: "Entertainment",
+    education: "Education",
+    health: "Health",
+    shopping: "Shopping",
+    other: "Other",
+  };
+
+  return categoryNames[category] || category;
+}
+
+export function getExpenseChartData(financialData) {
+  return Object.entries(financialData.expenses).map(([category, amount]) => ({
+    name: formatCategoryName(category),
+    category,
+    amount,
+  }));
+}
