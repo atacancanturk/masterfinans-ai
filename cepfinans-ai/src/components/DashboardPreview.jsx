@@ -1,6 +1,21 @@
 import DashboardPreviewCard from "./DashboardPreviewCard";
+import {
+  calculateTotalIncome,
+  calculateTotalExpenses,
+  calculateRemainingMoney,
+  calculateSavingRate,
+  calculateDebtRatio,
+  formatCurrency,
+  formatPercentage,
+} from "../utils/financeCalculations";
 
-function DashboardPreview() {
+function DashboardPreview({ financialData }) {
+  const totalIncome = calculateTotalIncome(financialData);
+  const totalExpenses = calculateTotalExpenses(financialData);
+  const remainingMoney = calculateRemainingMoney(financialData);
+  const savingRate = calculateSavingRate(financialData);
+  const debtRatio = calculateDebtRatio(financialData);
+
   return (
     <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-2xl">
       <div className="mb-6 flex items-center justify-between">
@@ -17,28 +32,41 @@ function DashboardPreview() {
       <div className="space-y-4">
         <DashboardPreviewCard
           title="Monthly Income"
-          value="40,000 TL"
+          value={formatCurrency(totalIncome)}
           description="Total income entered by the user"
         />
 
         <DashboardPreviewCard
           title="Total Expenses"
-          value="31,500 TL"
+          value={formatCurrency(totalExpenses)}
           description="Category-based monthly spending"
         />
 
         <DashboardPreviewCard
           title="Remaining Money"
-          value="8,500 TL"
+          value={formatCurrency(remainingMoney)}
           description="Potential monthly saving amount"
+        />
+
+        <DashboardPreviewCard
+          title="Saving Rate"
+          value={formatPercentage(savingRate)}
+          description="Percentage of income left after expenses"
+        />
+
+        <DashboardPreviewCard
+          title="Debt Payment Ratio"
+          value={formatPercentage(debtRatio)}
+          description="Monthly debt payment compared to income"
         />
       </div>
 
       <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
         <p className="text-sm font-semibold text-finwise-blue">AI Insight</p>
         <p className="mt-2 text-sm leading-6 text-slate-300">
-          Your saving rate is positive, but entertainment and debt payments
-          should be monitored to improve your financial score.
+          Your current saving rate is {formatPercentage(savingRate)} and your
+          debt payment ratio is {formatPercentage(debtRatio)}. CepFinans AI will
+          use these metrics to generate personalized financial recommendations.
         </p>
       </div>
     </div>

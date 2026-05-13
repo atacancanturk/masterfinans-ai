@@ -10,7 +10,7 @@ function HeroSection() {
       </h2>
 
       <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-        FinWise AI analyzes income, expenses, debts, and saving goals to
+        CepFinans-AI analyzes income, expenses, debts, and saving goals to
         calculate a financial health score and generate personalized
         recommendations with AI-powered agents.
       </p>

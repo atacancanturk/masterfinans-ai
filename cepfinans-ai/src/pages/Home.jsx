@@ -1,6 +1,7 @@
 import Navbar from "../components/Navbar";
 import HeroSection from "../components/HeroSection";
 import DashboardPreview from "../components/DashboardPreview";
+import { sampleFinancialData } from "../data/sampleFinancialData";
 
 function Home() {
   return (
@@ -10,7 +11,7 @@ function Home() {
 
         <div className="grid flex-1 items-center gap-10 py-16 lg:grid-cols-2">
           <HeroSection />
-          <DashboardPreview />
+          <DashboardPreview financialData={sampleFinancialData} />
         </div>
       </section>
     </main>

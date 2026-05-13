@@ -3,7 +3,7 @@ function Navbar() {
     <header className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900/70 px-6 py-4 shadow-lg">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-finwise-green">
-          FinWise AI
+          CepFinans-AI
         </h1>
         <p className="text-sm text-finwise-muted">
           AI Powered Personal Finance Assistant
