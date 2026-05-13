@@ -1,3 +1,4 @@
+import FinancialDataForm from "../components/FinancialDataForm";
 import ExpenseChart from "../components/ExpenseChart";
 import TopSpendingCard from "../components/TopSpendingCard";
 import RiskyCategoriesPanel from "../components/RiskyCategoriesPanel";
@@ -11,7 +12,11 @@ import {
     getScoreTextClass,
 } from "../utils/scoreCalculator";
 
-function Dashboard({ financialData }) {
+function Dashboard({
+    financialData,
+    onUpdateFinancialData,
+    onResetFinancialData,
+}) {
     const financialHealthScore = calculateFinancialHealthScore(financialData);
     const scoreLabel = getScoreLabel(financialHealthScore);
     const scoreDescription = getScoreDescription(financialHealthScore);
@@ -73,6 +78,14 @@ function Dashboard({ financialData }) {
                     <div className="space-y-5">
                         <TopSpendingCard financialData={financialData} />
                         <RiskyCategoriesPanel financialData={financialData} />
+                    </div>
+
+                    <div className="mt-8">
+                        <FinancialDataForm
+                            financialData={financialData}
+                            onUpdate={onUpdateFinancialData}
+                            onReset={onResetFinancialData}
+                        />
                     </div>
                 </div>
             </div>
