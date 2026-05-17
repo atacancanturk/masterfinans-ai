@@ -1,3 +1,7 @@
+import {
+    translateScoreLabel,
+    translateScoreDescription,
+} from "../utils/scoreTranslations";
 import IncomeCard from "../components/dashboard/IncomeCard";
 import ExpenseCard from "../components/dashboard/ExpenseCard";
 import SavingsCard from "../components/dashboard/SavingsCard";

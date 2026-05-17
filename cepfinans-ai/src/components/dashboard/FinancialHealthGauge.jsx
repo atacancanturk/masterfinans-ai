@@ -1,19 +1,9 @@
+import { translateScoreLabel } from "../../utils/scoreTranslations";
 import {
     calculateFinancialHealthScore,
     getScoreLabel,
     getScoreBadgeClass,
 } from "../../utils/scoreCalculator";
-
-function translateScoreLabel(label) {
-    const labels = {
-        Healthy: "Sağlıklı",
-        Stable: "Dengeli",
-        Risky: "Riskli",
-        Critical: "Kritik",
-    };
-
-    return labels[label] || label;
-}
 
 function FinancialHealthGauge({ financialData }) {
     const score = calculateFinancialHealthScore(financialData);

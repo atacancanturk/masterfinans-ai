@@ -1,6 +1,16 @@
 import { formatCurrency } from "../../utils/financeCalculations";
 import { calculateTransactionTotalByType } from "../../utils/transactionCalculations";
 
+function translateTone(tone) {
+    const tones = {
+        income: "Gelir",
+        expense: "Gider",
+        debt: "Borç",
+    };
+
+    return tones[tone] || tone;
+}
+
 function TransactionSummaryCards({ transactions }) {
     const incomeTotal = calculateTransactionTotalByType(transactions, "income");
     const expenseTotal = calculateTransactionTotalByType(transactions, "expense");
@@ -9,23 +19,23 @@ function TransactionSummaryCards({ transactions }) {
     return (
         <div className="grid gap-5 md:grid-cols-3">
             <SummaryCard
-                label="Transaction Geliri"
+                label="İşlem Geliri"
                 value={formatCurrency(incomeTotal)}
-                description="Transaction kayıtlarındaki toplam gelir."
+                description="İşlem kayıtlarındaki toplam gelir."
                 tone="income"
             />
 
             <SummaryCard
-                label="Transaction Gideri"
+                label="İşlem Gideri"
                 value={formatCurrency(expenseTotal)}
-                description="Transaction kayıtlarındaki toplam gider."
+                description="İşlem kayıtlarındaki toplam gider."
                 tone="expense"
             />
 
             <SummaryCard
                 label="Borç İşlemleri"
                 value={formatCurrency(debtTotal)}
-                description="Borç tipi transaction toplamı."
+                description="Borç tipi işlem toplamı."
                 tone="debt"
             />
         </div>
@@ -47,7 +57,7 @@ function SummaryCard({ label, value, description, tone }) {
                 <span
                     className={`rounded-full border px-3 py-1 text-xs font-semibold ${toneClasses[tone]}`}
                 >
-                    {tone}
+                    {translateTone(tone)}
                 </span>
             </div>
 

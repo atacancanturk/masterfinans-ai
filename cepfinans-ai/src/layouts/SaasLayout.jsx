@@ -15,10 +15,18 @@ const navItems = [
     },
 ];
 
+function getNavClass(isActive) {
+    return `block rounded-2xl px-4 py-3 text-sm font-semibold transition-all duration-300 ease-in-out ${
+        isActive
+            ? "bg-finwise-green text-slate-950 shadow-lg shadow-green-500/20"
+            : "text-slate-300 hover:bg-white/5 hover:text-white"
+    }`;
+}
+
 function SaasLayout() {
     return (
         <div className="min-h-screen bg-[#0B0F19] text-white">
-            <div className="mx-auto flex min-h-screen max-w-7xl flex-col gap-6 px-6 py-6 lg:flex-row">
+            <div className="mx-auto flex min-h-screen max-w-7xl flex-col gap-6 px-4 py-4 sm:px-6 lg:flex-row lg:py-6">
                 <aside className="h-fit rounded-3xl border border-white/5 bg-[#161B26] p-5 shadow-2xl lg:sticky lg:top-6 lg:w-72">
                     <NavLink to="/" className="block">
                         <h1 className="text-2xl font-bold tracking-tight text-finwise-green">
@@ -30,25 +38,19 @@ function SaasLayout() {
                         Yapay zeka destekli kişisel finans paneli
                     </p>
 
-                    <nav className="mt-8 space-y-2">
+                    <nav className="mt-6 grid gap-2 sm:grid-cols-3 lg:mt-8 lg:block lg:space-y-2">
                         {navItems.map((item) => (
                             <NavLink
                                 key={item.path}
                                 to={item.path}
-                                className={({ isActive }) =>
-                                    `block rounded-2xl px-4 py-3 text-sm font-semibold transition-all duration-300 ease-in-out ${
-                                        isActive
-                                            ? "bg-finwise-green text-slate-950 shadow-lg shadow-green-500/20"
-                                            : "text-slate-300 hover:bg-white/5 hover:text-white"
-                                    }`
-                                }
+                                className={({ isActive }) => getNavClass(isActive)}
                             >
                                 {item.label}
                             </NavLink>
                         ))}
                     </nav>
 
-                    <div className="mt-8 rounded-2xl border border-finwise-blue/30 bg-finwise-blue/10 p-4">
+                    <div className="mt-6 rounded-2xl border border-finwise-blue/30 bg-finwise-blue/10 p-4 lg:mt-8">
                         <p className="text-sm font-semibold text-finwise-blue">
                             Backend Proxy Aktif
                         </p>
@@ -60,7 +62,7 @@ function SaasLayout() {
                     </div>
                 </aside>
 
-                <main className="flex-1">
+                <main className="min-w-0 flex-1">
                     <Outlet />
                 </main>
             </div>

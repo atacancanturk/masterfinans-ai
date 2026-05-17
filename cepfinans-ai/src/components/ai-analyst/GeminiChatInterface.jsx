@@ -6,7 +6,7 @@ function GeminiChatInterface({ financialData }) {
             <div className="mb-4 flex flex-col justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-950/60 p-5 md:flex-row md:items-center">
                 <div>
                     <p className="text-sm font-semibold text-finwise-green">
-                        Gemini Chat Interface
+                        Gemini Sohbet Arayüzü
                     </p>
 
                     <h3 className="mt-2 text-2xl font-bold text-white">

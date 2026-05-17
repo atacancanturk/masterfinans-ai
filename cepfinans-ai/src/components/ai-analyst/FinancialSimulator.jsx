@@ -38,7 +38,7 @@ function FinancialSimulator({ financialData }) {
         <div className="rounded-3xl border border-white/5 bg-[#161B26] p-6 shadow-2xl">
             <div className="mb-6">
                 <p className="text-sm font-semibold text-finwise-blue">
-                    Financial Simulator
+                    Finansal Simülatör
                 </p>
 
                 <h3 className="mt-2 text-2xl font-bold text-white">

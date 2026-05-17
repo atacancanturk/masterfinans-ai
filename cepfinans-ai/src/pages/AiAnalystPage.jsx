@@ -11,7 +11,7 @@ function AiAnalystPage() {
         <section className="space-y-8">
             <div className="rounded-3xl border border-white/5 bg-[#161B26] p-6 shadow-2xl">
                 <p className="text-sm font-semibold text-finwise-green">
-                    AI Assistant & Decision Center
+                    AI Asistan ve Karar Merkezi
                 </p>
 
                 <h2 className="mt-3 text-4xl font-bold tracking-tight text-white">

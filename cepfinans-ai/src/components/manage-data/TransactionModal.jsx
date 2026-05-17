@@ -97,8 +97,14 @@ function TransactionModal({ isOpen, onClose, onSave, transactionToEdit }) {
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm">
-            <div className="w-full max-w-xl animate-modal-in rounded-3xl border border-white/10 bg-[#161B26] p-6 shadow-2xl">
+        <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm"
+            onMouseDown={onClose}
+        >
+            <div
+                className="w-full max-w-xl animate-modal-in rounded-3xl border border-white/10 bg-[#161B26] p-6 shadow-2xl"
+                onMouseDown={(event) => event.stopPropagation()}
+            >
                 <div className="mb-6 flex items-start justify-between gap-4">
                     <div>
                         <p className="text-sm font-semibold text-finwise-green">

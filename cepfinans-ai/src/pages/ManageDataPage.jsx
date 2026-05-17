@@ -64,7 +64,7 @@ function ManageDataPage() {
             <div className="flex flex-col justify-between gap-4 rounded-3xl border border-white/5 bg-[#161B26] p-6 shadow-2xl lg:flex-row lg:items-center">
                 <div>
                     <p className="text-sm font-semibold text-finwise-green">
-                        Budget & Data Management
+                        Bütçe ve Veri Yönetimi
                     </p>
 
                     <h2 className="mt-3 text-4xl font-bold tracking-tight text-white">
@@ -85,7 +85,7 @@ function ManageDataPage() {
                         onClick={handleOpenAddModal}
                         className="w-fit rounded-xl bg-finwise-green px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-green-500/20 transition hover:bg-green-400"
                     >
-                        + Add Transaction
+                        + İşlem Ekle
                     </button>
 
                     <button
@@ -93,7 +93,7 @@ function ManageDataPage() {
                         onClick={syncTransactionsToFinancialData}
                         className="w-fit rounded-xl border border-finwise-blue/40 px-6 py-3 font-semibold text-finwise-blue transition hover:bg-finwise-blue/10"
                     >
-                        Sync Dashboard
+                        Dashboard'u Senkronize Et
                     </button>
 
                     <button
@@ -101,7 +101,7 @@ function ManageDataPage() {
                         onClick={resetTransactions}
                         className="w-fit rounded-xl border border-slate-700 px-6 py-3 font-semibold text-slate-200 transition hover:border-red-400 hover:text-red-300"
                     >
-                        Reset Transactions
+                        İşlemleri Sıfırla
                     </button>
                 </div>
             </div>

@@ -26,7 +26,7 @@ function TransactionList({ transactions, onDelete, onEdit }) {
             <div className="mb-5 flex flex-col justify-between gap-3 xl:flex-row xl:items-end">
                 <div>
                     <p className="text-sm font-semibold text-finwise-blue">
-                        Transaction Records
+                        İşlem Kayıtları
                     </p>
 
                     <h3 className="mt-2 text-2xl font-bold text-white">
@@ -34,8 +34,8 @@ function TransactionList({ transactions, onDelete, onEdit }) {
                     </h3>
 
                     <p className="mt-2 text-sm leading-6 text-slate-400">
-                        Gelir, gider ve borç işlemleri localStorage destekli
-                        transaction store içinde saklanır.
+                        Gelir, gider ve borç işlemleri localStorage destekli işlem deposunda
+                        saklanır.
                     </p>
                 </div>
 
@@ -116,7 +116,7 @@ function TransactionList({ transactions, onDelete, onEdit }) {
                                             onClick={() => onEdit(transaction)}
                                             className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-300 transition hover:border-finwise-blue hover:text-finwise-blue"
                                         >
-                                            Edit
+                                            Düzenle
                                         </button>
 
                                         <button
@@ -124,7 +124,7 @@ function TransactionList({ transactions, onDelete, onEdit }) {
                                             onClick={() => onDelete(transaction.id)}
                                             className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-300 transition hover:border-red-400 hover:text-red-300"
                                         >
-                                            Delete
+                                            Sil
                                         </button>
                                     </div>
                                 </div>
@@ -135,7 +135,7 @@ function TransactionList({ transactions, onDelete, onEdit }) {
             )}
 
             <p className="mt-4 text-xs leading-5 text-slate-500">
-                Edit ve Delete işlemleri transaction store üzerinden çalışır. Her
+                Düzenleme ve silme işlemleri transaction store üzerinden çalışır. Her
                 değişiklik dashboard ve AI context verisini otomatik günceller.
             </p>
         </div>
