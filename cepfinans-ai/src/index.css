@@ -43,3 +43,19 @@ body {
 .animate-toast-in {
   animation: toast-in 3.5s ease-in-out forwards;
 }
+
+@keyframes modal-in {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 220ms ease-out forwards;
+}
