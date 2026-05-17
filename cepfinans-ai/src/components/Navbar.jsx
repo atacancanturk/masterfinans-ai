@@ -1,13 +1,21 @@
 function Navbar() {
     return (
         <header className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 px-6 py-4 shadow-lg backdrop-blur md:flex-row md:items-center md:justify-between">
-            <div>
-                <h1 className="text-2xl font-bold tracking-tight text-finwise-green">
-                    CepFinans AI
-                </h1>
-                <p className="text-sm text-finwise-muted">
-                    Yapay Zeka Destekli Kişisel Finans Asistanı
-                </p>
+            <div className="flex items-center gap-3">
+                <img
+                    src="/cepfinans-logo-192.png"
+                    alt="CepFinans AI Logo"
+                    className="h-10 w-10 rounded-xl object-cover"
+                />
+
+                <div>
+                    <h1 className="text-2xl font-bold tracking-tight text-finwise-green">
+                        CepFinans AI
+                    </h1>
+                    <p className="text-sm text-finwise-muted">
+                        Yapay Zeka Destekli Kişisel Finans Asistanı
+                    </p>
+                </div>
             </div>
 
             <nav className="flex flex-wrap gap-3 text-sm">
