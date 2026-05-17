@@ -30,7 +30,7 @@ export const sampleFinancialData = {
   },
 
   savingGoal: {
-    title: "Emergency Fund",
+    title: "Acil Durum Fonu",
     targetAmount: 20000,
     currentSaving: 5000,
     targetMonth: 3,

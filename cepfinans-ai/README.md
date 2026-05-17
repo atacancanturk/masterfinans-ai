@@ -1,10 +1,10 @@
 # CepFinans AI
 
-CepFinans AI, kullanıcıların gelir, gider, borç ve birikim hedeflerini analiz eden yapay zeka destekli kişisel finans asistanıdır.
+CepFinans AI, kullanıcıların gelir, gider, borç, işlem kayıtları ve birikim hedeflerini analiz eden yapay zeka destekli kişisel finans asistanıdır.
 
-Uygulama, kullanıcının finansal verilerini önce kural tabanlı hesaplama motorundan geçirir; ardından finansal sağlık skoru, borç oranı, birikim hedefi durumu, riskli harcama kategorileri ve aylık finansal özet gibi sonuçları üretir. Gemini API entegrasyonu sayesinde kullanıcıya kişiselleştirilmiş finansal öneriler ve aylık raporlar sunar.
+Uygulama, kullanıcının finansal verilerini önce kural tabanlı hesaplama motorundan geçirir; ardından finansal sağlık skoru, borç ödeme oranı, birikim hedefi durumu, riskli harcama kategorileri, transaction özetleri ve aylık finansal rapor gibi sonuçlar üretir. Gemini API entegrasyonu, güvenli Express backend proxy üzerinden çalışır.
 
-> Not: CepFinans AI yatırım, hisse, kripto veya kesin getiri tavsiyesi vermez. Uygulama yalnızca eğitim ve kişisel bütçe farkındalığı amacıyla finansal içgörüler üretir.
+> Not: CepFinans AI yatırım, hisse senedi, kripto para veya kesin getiri tavsiyesi vermez. Uygulama yalnızca eğitim, bütçe farkındalığı ve kişisel finans yönetimi amacıyla geliştirilmiştir.
 
 ---
 
@@ -16,27 +16,38 @@ CepFinans AI bu problemi çözmek için:
 
 - Gelir ve giderleri analiz eder.
 - Finansal sağlık skoru hesaplar.
-- Harcama kategorilerini grafiklerle gösterir.
+- Transaction kayıtlarını yönetir.
+- Harcama kategorilerini görselleştirir.
 - Riskli harcama alanlarını tespit eder.
 - Borç ödeme oranını ve borç risk seviyesini analiz eder.
 - Birikim hedefinin ulaşılabilir olup olmadığını hesaplar.
 - Gemini destekli AI ajanları ile kişiselleştirilmiş öneriler üretir.
 - Aylık finansal rapor oluşturur.
+- Veri yönetimi ekranındaki transaction işlemlerini dashboard ve AI context ile senkronize eder.
 
 ---
 
-## Özellikler
+## Ana Özellikler
 
-### Finansal Dashboard
+### Premium Finansal Dashboard
 
-- Toplam gelir
-- Toplam gider
-- Kalan para
-- Birikim oranı
-- Borç ödeme oranı
-- Temel gider oranı
-- Toplam borç
-- Finansal sağlık skoru
+Dashboard sayfası kullanıcının finansal durumunu hızlıca anlaması için tasarlanmıştır.
+
+Öne çıkan bileşenler:
+
+- Toplam gelir kartı
+- Toplam gider kartı
+- Kalan para / birikim kartı
+- Gider / gelir oranı progress bar
+- Donut chart ile harcama dağılımı
+- En yüksek harcama kategorisi
+- Kategori limit tracker
+- Circular financial health gauge
+- Mini AI insight feed
+- Birikim hedefi planlayıcı
+- Borç asistanı
+
+---
 
 ### Finansal Sağlık Skoru
 
@@ -53,235 +64,288 @@ Skor aralıkları:
 
 | Skor | Durum |
 |---:|---|
-| 80-100 | Healthy |
-| 60-79 | Stable |
-| 40-59 | Risky |
-| 0-39 | Critical |
-
-### Harcama Analizi
-
-- Kategori bazlı harcama grafiği
-- En yüksek harcama kategorisi
-- Riskli isteğe bağlı harcama alanları
-- Harcama dağılımı görselleştirmesi
-
-### Birikim Hedefi Planlayıcı
-
-Kullanıcı bir hedef tutarı, mevcut birikim ve hedef süresi girer.
-
-Uygulama şunları hesaplar:
-
-- Hedefe kalan tutar
-- Aylık gerekli birikim
-- Mevcut aylık birikim kapasitesi
-- Hedef ilerleme yüzdesi
-- Hedef durumu
-
-Hedef durumu şu şekilde sınıflandırılır:
-
-- Completed
-- Achievable
-- Challenging
-- Not Realistic
-
-### Borç Asistanı
-
-Borç asistanı şu bilgileri analiz eder:
-
-- Toplam borç
-- Kredi kartı borcu
-- Kredi borcu
-- Diğer borçlar
-- Aylık borç ödemesi
-- Borç ödeme oranı
-- En büyük borç kaynağı
-- Borç risk seviyesi
-
-Risk seviyeleri:
-
-| Borç Ödeme Oranı | Risk Seviyesi |
-|---:|---|
-| 0-20% | Low |
-| 20-35% | Moderate |
-| 35-50% | High |
-| 50%+ | Critical |
-
-### Gemini Destekli AI Assistant
-
-Kullanıcı doğal dilde finansal sorular sorabilir.
-
-Örnek sorular:
-
-- Bu ay finansal durumum nasıl?
-- 3 ayda hedefime ulaşabilir miyim?
-- Borç durumum riskli mi?
-- Hangi harcamalarımı azaltmalıyım?
-
-Uygulama soruya göre ilgili AI ajanını seçer:
-
-- Budget Analysis Agent
-- Saving Goal Agent
-- Debt Advisor Agent
-- Spending Insight Agent
-- Monthly Report Agent
-
-### AI Monthly Report
-
-Tek butonla aylık finans raporu üretilebilir.
-
-Rapor şu başlıkları içerir:
-
-- Genel finansal özet
-- Güçlü yönler
-- Dikkat edilmesi gereken alanlar
-- Birikim hedefi değerlendirmesi
-- Borç durumu değerlendirmesi
-- Bu ay için net aksiyonlar
-- Kısa sonuç
-
-### LocalStorage Desteği
-
-Kullanıcının girdiği finansal veriler tarayıcıda LocalStorage ile saklanır. Sayfa yenilense bile veriler korunur.
+| 80-100 | Sağlıklı |
+| 60-79 | Dengeli |
+| 40-59 | Riskli |
+| 0-39 | Kritik |
 
 ---
 
-## AI Yaklaşımı
+### AI Analyst & Decision Center
 
-CepFinans AI, Gemini API’ye ham kullanıcı verisini doğrudan göndermek yerine önce kendi hesaplama motoru ile finansal metrikler üretir.
+AI Analyst sayfası, kullanıcının finansal durumunu yapay zeka destekli karar merkezine dönüştürür.
 
-Genel akış:
+Bu sayfada:
+
+- Proactive insight cards
+- Financial simulator
+- Gemini chat interface
+- Structured AI response cards
+- Monthly AI report
+
+bulunur.
+
+AI Assistant cevapları düz metin olarak değil, yapılandırılmış JSON formatında alınır ve şu kartlara ayrılır:
+
+- Genel özet
+- Risk seviyesi
+- Önemli bulgular
+- Uygulanabilir öneriler
+- Haftalık aksiyon planı
+- Dikkat notu
+
+---
+
+### Financial Simulator
+
+Kullanıcı olası bir harcamayı simüle edebilir.
+
+Örneğin:
 
 ```text
-Kullanıcı verisi
-      ↓
-Finansal hesaplama motoru
-      ↓
-Finansal sağlık skoru
-      ↓
-Hedef ve borç analizi
-      ↓
-AI context builder
-      ↓
-Agent seçimi
-      ↓
-Gemini API
-      ↓
-Kişiselleştirilmiş öneri veya rapor
+30.000 TL laptop satın alma
+
+Simülatör şu etkileri gösterir:
+
+Mevcut finansal sağlık skoru
+Simüle edilmiş finansal sağlık skoru
+Skor değişimi
+Simüle kalan para
+Simüle birikim oranı
+Budget & Data Management
+
+Manage Data sayfası gelir, gider, borç ve transaction kayıtlarını yönetmek için kullanılır.
+
+Özellikler:
+
+Transaction ekleme
+Transaction düzenleme
+Transaction silme
+Transaction arama
+Transaction type filtreleme
+Transaction reset
+Transaction localStorage persistence
+Gelir / gider / borç transaction özetleri
+Transaction → dashboard sync
+Transaction → AI context sync
+Financial data form validation
+Animated toast notifications
 
 
+Gemini Backend Proxy
+
+Gemini API key frontend tarafında tutulmaz.
+
+Mimari:
+
+React Frontend → Express Backend Proxy → Gemini API
+
+Bu yapı sayesinde:
+
+API key tarayıcı bundle içine girmez.
+Frontend sadece backend endpointlerine istek atar.
+AI servisleri daha güvenli ve production mimarisine daha yakın çalışır.
+
+Backend endpointleri:
+
+POST /api/financial-advice
+POST /api/monthly-report
+Sayfa Yapısı
+/              → Landing Page
+/dashboard     → Premium finansal dashboard
+/ai-analyst    → AI Asistan ve karar merkezi
+/manage-data   → Bütçe ve veri yönetimi
 Kullanılan Teknolojiler
 Alan	Teknoloji
 Frontend	React
 Build Tool	Vite
 Styling	Tailwind CSS
+Routing	React Router
+State Management	Zustand
 Grafik	Recharts
 AI	Google Gemini API
-Veri Saklama	LocalStorage
+Backend	Node.js + Express
+Backend Security	API Proxy Layer
+Data Persistence	LocalStorage
 Dil	JavaScript
 Versiyon Kontrol	Git / GitHub
-
 Proje Klasör Yapısı
-
-src/
-├── components/
-│   ├── AiAssistantPanel.jsx
-│   ├── DashboardHeader.jsx
-│   ├── DashboardPreview.jsx
-│   ├── DebtAssistantCard.jsx
-│   ├── ExpenseChart.jsx
-│   ├── FinancialDataForm.jsx
-│   ├── FinancialSummaryGrid.jsx
-│   ├── GoalPlannerCard.jsx
-│   ├── MonthlyReportPanel.jsx
-│   └── ...
+cepfinans-ai/
+├── server/
+│   ├── routes/
+│   │   └── aiRoutes.js
+│   ├── services/
+│   │   └── geminiService.js
+│   ├── index.js
+│   ├── package.json
+│   └── .env.example
 │
-├── data/
-│   └── sampleFinancialData.js
+├── src/
+│   ├── components/
+│   │   ├── ai-analyst/
+│   │   ├── dashboard/
+│   │   ├── manage-data/
+│   │   └── ...
+│   │
+│   ├── data/
+│   │   ├── sampleFinancialData.js
+│   │   └── sampleTransactions.js
+│   │
+│   ├── layouts/
+│   │   └── SaasLayout.jsx
+│   │
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── DashboardPage.jsx
+│   │   ├── AiAnalystPage.jsx
+│   │   └── ManageDataPage.jsx
+│   │
+│   ├── services/
+│   │   ├── geminiService.js
+│   │   ├── storageService.js
+│   │   └── transactionStorageService.js
+│   │
+│   ├── store/
+│   │   ├── useFinancialStore.js
+│   │   └── useTransactionStore.js
+│   │
+│   ├── utils/
+│   │   ├── aiContextBuilder.js
+│   │   ├── debtAnalyzer.js
+│   │   ├── financeCalculations.js
+│   │   ├── goalPlanner.js
+│   │   ├── scoreCalculator.js
+│   │   ├── transactionCalculations.js
+│   │   └── transactionToFinancialData.js
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
 │
-├── pages/
-│   ├── Dashboard.jsx
-│   └── Home.jsx
-│
-├── services/
-│   ├── geminiService.js
-│   └── storageService.js
-│
-├── utils/
-│   ├── aiContextBuilder.js
-│   ├── debtAnalyzer.js
-│   ├── financeCalculations.js
-│   ├── goalPlanner.js
-│   └── scoreCalculator.js
-│
-├── App.jsx
-├── main.jsx
-└── index.css
-
-
-
+├── package.json
+├── .env.example
+└── README.md
 Kurulum
 
-Projeyi çalıştırmak için önce bağımlılıkları yükleyin:
+Projeyi klonladıktan sonra frontend bağımlılıklarını yükleyin:
 
 npm install
 
-Geliştirme sunucusunu başlatın:
+Backend bağımlılıklarını yükleyin:
 
+cd server
+npm install
+Environment Variables
+Frontend
+
+Proje ana dizininde .env oluşturulabilir:
+
+VITE_API_BASE_URL=http://localhost:5000/api
+
+Bu değer opsiyoneldir. Tanımlanmazsa frontend varsayılan olarak şu adresi kullanır:
+
+http://localhost:5000/api
+Backend
+
+server/.env dosyası oluşturulmalıdır:
+
+GEMINI_API_KEY=your_gemini_api_key_here
+PORT=5000
+
+Gerçek .env dosyaları GitHub’a gönderilmemelidir.
+
+Çalıştırma
+
+Projeyi çalıştırmak için iki terminal gerekir.
+
+Terminal 1 — Backend
+cd server
 npm run dev
 
-Uygulama varsayılan olarak şu adreste çalışır:
+Backend şu adreste çalışır:
+
+http://localhost:5000
+
+Test endpoint:
+
+http://localhost:5000/
+
+Beklenen cevap:
+
+{
+  "message": "CepFinans AI backend is running."
+}
+Terminal 2 — Frontend
+npm run dev
+
+Frontend genellikle şu adreste çalışır:
 
 http://localhost:5173
 
-Port doluysa Vite farklı bir port verebilir.
+Vite port doluysa farklı port verebilir.
 
-Environment Variables
+Demo Akışı
 
-Gemini API kullanımı için proje ana dizininde .env dosyası oluşturulmalıdır.
+Önerilen demo sırası:
 
-VITE_GEMINI_API_KEY=your_api_key_here
-
-.env dosyası GitHub’a gönderilmemelidir. Bu nedenle .gitignore içinde şu satır bulunmalıdır:
-
-.env
-
-Güvenlik notu: Bu proje hackathon MVP kapsamında Gemini API anahtarını frontend environment variable ile kullanmaktadır. Production ortamında API istekleri güvenli bir backend proxy üzerinden yapılmalıdır.
-
-Çalıştırma Akışı
-Uygulama açılır.
-Demo finansal veriler yüklenir.
-Kullanıcı isterse formdan kendi verilerini girer.
-Dashboard tüm finansal metrikleri yeniden hesaplar.
-Grafikler ve analiz panelleri güncellenir.
-Kullanıcı AI Assistant’a soru sorabilir.
-Gemini API hesaplanmış finansal context üzerinden cevap üretir.
-Kullanıcı aylık finansal rapor oluşturabilir.
-Demo Senaryosu
-
-Önerilen demo akışı:
-
-Ana sayfada ürün tanıtımı gösterilir.
-Dashboard’a geçilir.
-Finansal sağlık skoru ve temel metrikler gösterilir.
-Harcama grafikleri incelenir.
-Birikim hedefi planlayıcı açıklanır.
-Borç asistanı gösterilir.
+Landing page açılır.
+Dashboard sayfasına geçilir.
+Gelir, gider, kalan para ve finansal sağlık skoru gösterilir.
+Donut chart ve category limit tracker açıklanır.
+Financial health gauge gösterilir.
+AI Analyst sayfasına geçilir.
+Proactive insight cards açıklanır.
+Financial simulator ile örnek büyük harcama senaryosu denenir.
 AI Assistant’a “Bu ay finansal durumum nasıl?” sorusu sorulur.
-AI Monthly Report ile aylık rapor üretilir.
-Formdan değer değiştirilerek dashboard’un canlı güncellendiği gösterilir.
-Gelecek Geliştirmeler
-Gemini API key’in backend proxy katmanına taşınması
-Node.js + Express backend kurulumu
-Kullanıcı giriş sistemi
-Veritabanı entegrasyonu
-React Router ile çok sayfalı uygulama yapısı
-Transaction bazlı gelir-gider modeli
-Kategori bazlı bütçe limitleri
-Anomali harcama tespiti
-PDF rapor export
-Zustand ile merkezi state management
-Utility fonksiyonları için unit testler
-AI cevaplarının JSON formatında kart bazlı gösterimi
-Güvenlik ve Sorumluluk Notu
+Structured AI response cards gösterilir.
+Monthly Report oluşturulur.
+Manage Data sayfasına geçilir.
+Yeni transaction eklenir.
+Dashboard’a dönülüp metriklerin değiştiği gösterilir.
+Transaction edit/delete/filter özellikleri gösterilir.
+Teknik Mimari
 
-CepFinans AI finansal farkındalık ve kişisel bütçe yönetimi amacıyla geliştirilmiştir. Uygulama yatırım, hisse senedi, kripto para veya kesin getiri tavsiyesi vermez. Üretilen AI cevapları bilgilendirme amaçlıdır.
+Genel akış:
+
+User Input / Transactions
+        ↓
+Zustand Store
+        ↓
+LocalStorage Persistence
+        ↓
+Financial Calculation Engine
+        ↓
+Dashboard Metrics & Charts
+        ↓
+AI Context Builder
+        ↓
+Express Backend Proxy
+        ↓
+Gemini API
+        ↓
+Structured AI Response / Monthly Report
+Güvenlik Notu
+
+Gemini API key frontend tarafında tutulmaz. API key yalnızca backend .env dosyasında saklanır. Frontend, AI isteklerini Express backend proxy üzerinden gönderir.
+
+Bu yapı hackathon MVP için güvenlik seviyesini artırır ve production mimarisine daha yakın bir yaklaşım sağlar.
+
+Bilinen Sınırlamalar
+Kullanıcı authentication sistemi henüz yoktur.
+Veriler şimdilik localStorage ile saklanır.
+Transaction edit/delete işlemleri local kullanıcı verisi üzerinde çalışır.
+Gerçek banka entegrasyonu yoktur.
+Financial simulator basit senaryo etkisi hesaplar, gelişmiş tahmin modeli değildir.
+AI cevapları bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.
+Gelecek Geliştirmeler
+Kullanıcı hesabı ve authentication
+Database entegrasyonu
+Transaction filtrelerinde tarih aralığı desteği
+Transaction edit formunda daha gelişmiş validation
+PDF finansal rapor export
+AI monthly report için indirilebilir çıktı
+Budget limit customization
+Subscription waste detection için gerçek abonelik modeli
+Advanced anomaly detection
+Unit testler
+Deployment: frontend + backend ayrı ortamlarda yayınlama
