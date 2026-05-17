@@ -8,6 +8,7 @@ import TopSpendingCard from "../components/TopSpendingCard";
 import RiskyCategoriesPanel from "../components/RiskyCategoriesPanel";
 import DashboardHeader from "../components/DashboardHeader";
 import FinancialSummaryGrid from "../components/FinancialSummaryGrid";
+import { useFinancialStore } from "../store/useFinancialStore";
 import {
     calculateFinancialHealthScore,
     getScoreLabel,
@@ -16,11 +17,9 @@ import {
     getScoreTextClass,
 } from "../utils/scoreCalculator";
 
-function Dashboard({
-    financialData,
-    onUpdateFinancialData,
-    onResetFinancialData,
-}) {
+function Dashboard() {
+    const financialData = useFinancialStore((state) => state.financialData);
+
     const financialHealthScore = calculateFinancialHealthScore(financialData);
     const scoreLabel = getScoreLabel(financialHealthScore);
     const scoreDescription = getScoreDescription(financialHealthScore);
@@ -65,13 +64,14 @@ function Dashboard({
                         </p>
 
                         <h3 className="mt-3 text-2xl font-bold text-white">
-                            Yapılandırılmış metrikler kişiselleştirilmiş öneriler için
+                            Kişiselleştirilmiş öneriler için yapılandırılmış metrikler
                         </h3>
 
                         <p className="mt-4 text-sm leading-7 text-slate-300">
-                            CepFinans AI önce birikim oranı, borç ödeme oranı ve temel gider oranı
-                            gibi güvenilir finansal metrikleri hesaplar. Bu yapılandırılmış sonuçlar,
-                            daha doğru ve kişiselleştirilmiş finansal öneriler üretmek için Gemini
+                            CepFinans AI önce birikim oranı, borç ödeme oranı ve
+                            temel gider oranı gibi güvenilir finansal metrikleri
+                            hesaplar. Bu yapılandırılmış sonuçlar, daha doğru ve
+                            kişiselleştirilmiş finansal öneriler üretmek için Gemini
                             destekli ajanlara gönderilir.
                         </p>
                     </div>
@@ -105,11 +105,7 @@ function Dashboard({
                 </div>
 
                 <div id="financial-form" className="mt-8 scroll-mt-8">
-                    <FinancialDataForm
-                        financialData={financialData}
-                        onUpdate={onUpdateFinancialData}
-                        onReset={onResetFinancialData}
-                    />
+                    <FinancialDataForm />
                 </div>
             </div>
         </section>
