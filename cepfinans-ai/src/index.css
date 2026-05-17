@@ -17,3 +17,29 @@ body {
   color: #f8fafc;
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes toast-in {
+  0% {
+    opacity: 0;
+    transform: translateX(24px) translateY(-8px);
+  }
+
+  12% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+
+  85% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(12px) translateY(-4px);
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 3.5s ease-in-out forwards;
+}
