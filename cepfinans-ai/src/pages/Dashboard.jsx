@@ -38,7 +38,7 @@ function Dashboard({
                 <div className="mb-8 grid gap-5 lg:grid-cols-[1fr_2fr]">
                     <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-xl">
                         <p className="text-sm text-finwise-muted">
-                            Financial Health Score
+                            Finansal Sağlık Skoru
                         </p>
 
                         <div className="mt-4 flex items-center justify-between gap-4">
@@ -61,19 +61,18 @@ function Dashboard({
 
                     <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-xl">
                         <p className="text-sm font-semibold text-finwise-blue">
-                            AI-Ready Financial Context
+                            AI İçin Hazır Finansal Bağlam
                         </p>
 
                         <h3 className="mt-3 text-2xl font-bold text-white">
-                            Structured metrics for personalized recommendations
+                            Yapılandırılmış metrikler kişiselleştirilmiş öneriler için
                         </h3>
 
                         <p className="mt-4 text-sm leading-7 text-slate-300">
-                            CepFinans AI first calculates reliable financial metrics such
-                            as saving rate, debt payment ratio, and essential expense
-                            ratio. These structured results will be sent to
-                            Gemini-powered agents to generate more accurate and
-                            personalized financial guidance.
+                            CepFinans AI önce birikim oranı, borç ödeme oranı ve temel gider oranı
+                            gibi güvenilir finansal metrikleri hesaplar. Bu yapılandırılmış sonuçlar,
+                            daha doğru ve kişiselleştirilmiş finansal öneriler üretmek için Gemini
+                            destekli ajanlara gönderilir.
                         </p>
                     </div>
                 </div>

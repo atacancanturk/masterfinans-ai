@@ -23,52 +23,52 @@ function FinancialSummaryGrid({ financialData }) {
   return (
     <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
       <MetricCard
-        title="Total Income"
+        title="Toplam Gelir"
         value={formatCurrency(totalIncome)}
-        description="Total monthly income including salary and additional income."
-        tag="Income"
+        description="Maaş ve ek gelir dahil olmak üzere aylık toplam gelir."
+        tag="Gelir"
       />
 
       <MetricCard
-        title="Total Expenses"
+        title="Toplam Gider"
         value={formatCurrency(totalExpenses)}
-        description="Total monthly spending calculated from all expense categories."
-        tag="Spending"
+        description="Tüm gider kategorilerinden hesaplanan aylık toplam harcama."
+        tag="Gider"
       />
 
       <MetricCard
-        title="Remaining Money"
+        title="Kalan Para"
         value={formatCurrency(remainingMoney)}
-        description="Money left after monthly expenses. This amount shows saving potential."
-        tag="Saving"
+        description="Giderlerden sonra kalan tutar. Aylık birikim potansiyelini gösterir."
+        tag="Birikim"
       />
 
       <MetricCard
-        title="Saving Rate"
+        title="Birikim Oranı"
         value={formatPercentage(savingRate)}
-        description="Percentage of monthly income remaining after expenses."
-        tag="Ratio"
+        description="Giderlerden sonra gelirden kalan tutarın yüzdesi."
+        tag="Oran"
       />
 
       <MetricCard
-        title="Debt Payment Ratio"
+        title="Borç Ödeme Oranı"
         value={formatPercentage(debtRatio)}
-        description="Monthly debt payment compared to total monthly income."
-        tag="Debt"
+        description="Aylık borç ödemesinin toplam aylık gelire oranı."
+        tag="Borç"
       />
 
       <MetricCard
-        title="Essential Expense Ratio"
+        title="Temel Gider Oranı"
         value={formatPercentage(essentialExpenseRatio)}
-        description="Share of income spent on rent, groceries, bills, transportation, health, and debt payments."
+        description="Kira, market, fatura, ulaşım, sağlık ve borç ödemelerinin gelire oranı."
         tag="Risk"
       />
 
       <MetricCard
-        title="Total Debt"
+        title="Toplam Borç"
         value={formatCurrency(totalDebt)}
-        description="Total outstanding debt including credit card, loan, and other debts."
-        tag="Debt"
+        description="Kredi kartı, kredi ve diğer borçların toplamı."
+        tag="Borç"
       />
     </div>
   );

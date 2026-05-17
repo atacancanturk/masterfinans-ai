@@ -6,7 +6,7 @@ function Navbar() {
           CepFinans AI
         </h1>
         <p className="text-sm text-finwise-muted">
-          AI Powered Personal Finance Assistant
+          Yapay Zeka Destekli Kişisel Finans Asistanı
         </p>
       </div>
 
@@ -22,14 +22,14 @@ function Navbar() {
           href="#ai-assistant"
           className="rounded-full border border-slate-700 px-4 py-2 font-medium text-slate-300 transition hover:border-finwise-blue hover:text-finwise-blue"
         >
-          AI Assistant
+          AI Asistan
         </a>
 
         <a
           href="#financial-form"
           className="rounded-full border border-slate-700 px-4 py-2 font-medium text-slate-300 transition hover:border-finwise-blue hover:text-finwise-blue"
         >
-          Edit Data
+          Verileri Düzenle
         </a>
 
         <span className="rounded-full border border-finwise-green/40 bg-finwise-green/10 px-4 py-2 font-medium text-finwise-green">

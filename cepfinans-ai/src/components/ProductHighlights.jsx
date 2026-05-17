@@ -1,23 +1,23 @@
 const highlights = [
   {
-    title: "Financial Health Score",
+    title: "Finansal Sağlık Skoru",
     description:
-      "Calculates a 0-100 score using saving rate, debt ratio, essential expenses, and remaining monthly balance.",
+      "Birikim oranı, borç oranı, temel giderler ve aylık kalan para üzerinden 0-100 arası finansal skor hesaplar.",
   },
   {
-    title: "Goal Planning",
+    title: "Birikim Hedefi Planlayıcı",
     description:
-      "Evaluates whether the user's saving goal is achievable, challenging, or not realistic.",
+      "Kullanıcının birikim hedefinin ulaşılabilir, zorlayıcı veya gerçekçi olmadığını analiz eder.",
   },
   {
-    title: "Debt Assistant",
+    title: "Borç Asistanı",
     description:
-      "Analyzes debt burden, monthly payment ratio, and the largest debt source.",
+      "Toplam borç, aylık ödeme oranı ve en büyük borç kaynağı üzerinden borç yükünü değerlendirir.",
   },
   {
-    title: "Gemini AI Agents",
+    title: "Gemini AI Ajanları",
     description:
-      "Routes user questions to budget, saving goal, debt, spending, or monthly report agents.",
+      "Kullanıcı sorularını bütçe, hedef, borç, harcama veya rapor ajanlarına yönlendirir.",
   },
 ];
 
