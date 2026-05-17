@@ -9,9 +9,35 @@ const exampleQuestions = [
     "Hangi harcamalarımı azaltmalıyım?",
 ];
 
+function getRiskBadgeClass(riskLevel) {
+    if (riskLevel === "low") {
+        return "bg-emerald-500/10 text-emerald-400 border-emerald-500/30";
+    }
+
+    if (riskLevel === "medium") {
+        return "bg-yellow-500/10 text-yellow-400 border-yellow-500/30";
+    }
+
+    if (riskLevel === "high") {
+        return "bg-red-500/10 text-red-400 border-red-500/30";
+    }
+
+    return "bg-slate-500/10 text-slate-300 border-slate-500/30";
+}
+
+function translateRiskLevel(riskLevel) {
+    const levels = {
+        low: "Düşük Risk",
+        medium: "Orta Risk",
+        high: "Yüksek Risk",
+    };
+
+    return levels[riskLevel] || "Belirsiz Risk";
+}
+
 function AiAssistantPanel({ financialData }) {
     const [question, setQuestion] = useState(exampleQuestions[0]);
-    const [answer, setAnswer] = useState("");
+    const [answer, setAnswer] = useState(null);
     const [selectedAgent, setSelectedAgent] = useState("Bütçe Analiz Ajanı");
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState("");
@@ -56,7 +82,7 @@ function AiAssistantPanel({ financialData }) {
 
         setIsLoading(true);
         setError("");
-        setAnswer("");
+        setAnswer(null);
 
         try {
             const agentName = detectAgent(question);
@@ -145,17 +171,94 @@ function AiAssistantPanel({ financialData }) {
                 </div>
             )}
 
-            {answer && (
-                <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
-                    <p className="text-sm font-semibold text-finwise-blue">
-                        AI Önerisi
+            {answer && <StructuredAIAnswer answer={answer} />}
+        </div>
+    );
+}
+
+function StructuredAIAnswer({ answer }) {
+    return (
+        <div className="mt-6 space-y-5">
+            <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+                <div className="flex flex-col justify-between gap-3 md:flex-row md:items-start">
+                    <div>
+                        <p className="text-sm font-semibold text-finwise-blue">
+                            Genel Özet
+                        </p>
+
+                        <p className="mt-3 text-sm leading-7 text-slate-300">
+                            {answer.summary}
+                        </p>
+                    </div>
+
+                    <span
+                        className={`w-fit rounded-full border px-4 py-2 text-sm font-semibold ${getRiskBadgeClass(
+                            answer.riskLevel
+                        )}`}
+                    >
+                        {translateRiskLevel(answer.riskLevel)}
+                    </span>
+                </div>
+            </div>
+
+            <div className="grid gap-5 lg:grid-cols-2">
+                <AIListCard
+                    title="Önemli Bulgular"
+                    items={answer.findings}
+                    accent="blue"
+                />
+
+                <AIListCard
+                    title="Uygulanabilir Öneriler"
+                    items={answer.recommendations}
+                    accent="green"
+                />
+            </div>
+
+            <div className="grid gap-5 lg:grid-cols-2">
+                <AIListCard
+                    title="Bu Hafta Yapılacaklar"
+                    items={answer.weeklyActionPlan}
+                    accent="yellow"
+                />
+
+                <div className="rounded-2xl border border-red-500/20 bg-red-500/5 p-5">
+                    <p className="text-sm font-semibold text-red-300">
+                        Dikkat Notu
                     </p>
 
-                    <div className="mt-3 whitespace-pre-line text-sm leading-7 text-slate-300">
-                        {answer}
-                    </div>
+                    <p className="mt-3 text-sm leading-7 text-slate-300">
+                        {answer.warning}
+                    </p>
                 </div>
-            )}
+            </div>
+        </div>
+    );
+}
+
+function AIListCard({ title, items = [], accent }) {
+    const accentClasses = {
+        blue: "text-finwise-blue",
+        green: "text-finwise-green",
+        yellow: "text-yellow-400",
+    };
+
+    return (
+        <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+            <p className={`text-sm font-semibold ${accentClasses[accent]}`}>
+                {title}
+            </p>
+
+            <ul className="mt-4 space-y-3">
+                {items.map((item, index) => (
+                    <li
+                        key={`${title}-${index}`}
+                        className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-3 text-sm leading-6 text-slate-300"
+                    >
+                        {item}
+                    </li>
+                ))}
+            </ul>
         </div>
     );
 }
