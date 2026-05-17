@@ -5,6 +5,19 @@ import {
     loadTransactions,
     clearTransactions,
 } from "../services/transactionStorageService";
+import { useFinancialStore } from "./useFinancialStore";
+import { createFinancialDataFromTransactions } from "../utils/transactionToFinancialData";
+
+function syncFinancialDataWithTransactions(transactions) {
+    const currentFinancialData = useFinancialStore.getState().financialData;
+
+    const updatedFinancialData = createFinancialDataFromTransactions(
+        transactions,
+        currentFinancialData
+    );
+
+    useFinancialStore.getState().updateFinancialData(updatedFinancialData);
+}
 
 export const useTransactionStore = create((set, get) => ({
     transactions: loadTransactions() || sampleTransactions,
@@ -19,6 +32,7 @@ export const useTransactionStore = create((set, get) => ({
 
         saveTransactions(updatedTransactions);
         set({ transactions: updatedTransactions });
+        syncFinancialDataWithTransactions(updatedTransactions);
     },
 
     deleteTransaction: (transactionId) => {
@@ -28,10 +42,16 @@ export const useTransactionStore = create((set, get) => ({
 
         saveTransactions(updatedTransactions);
         set({ transactions: updatedTransactions });
+        syncFinancialDataWithTransactions(updatedTransactions);
     },
 
     resetTransactions: () => {
         clearTransactions();
         set({ transactions: sampleTransactions });
+        syncFinancialDataWithTransactions(sampleTransactions);
+    },
+
+    syncTransactionsToFinancialData: () => {
+        syncFinancialDataWithTransactions(get().transactions);
     },
 }));

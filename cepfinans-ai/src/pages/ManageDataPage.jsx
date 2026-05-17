@@ -18,6 +18,9 @@ function ManageDataPage() {
     const resetTransactions = useTransactionStore(
         (state) => state.resetTransactions
     );
+    const syncTransactionsToFinancialData = useTransactionStore(
+        (state) => state.syncTransactionsToFinancialData
+    );
 
     const [isTransactionModalOpen, setIsTransactionModalOpen] = useState(false);
 
@@ -58,6 +61,14 @@ function ManageDataPage() {
                         className="w-fit rounded-xl bg-finwise-green px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-green-500/20 transition hover:bg-green-400"
                     >
                         + Add Transaction
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={syncTransactionsToFinancialData}
+                        className="w-fit rounded-xl border border-finwise-blue/40 px-6 py-3 font-semibold text-finwise-blue transition hover:bg-finwise-blue/10"
+                    >
+                        Sync Dashboard
                     </button>
 
                     <button
