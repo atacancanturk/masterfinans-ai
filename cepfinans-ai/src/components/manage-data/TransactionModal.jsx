@@ -51,7 +51,6 @@ function TransactionModal({ isOpen, onClose, onSave }) {
         onSave({
             ...formData,
             amount: Number(formData.amount),
-            id: crypto.randomUUID(),
         });
 
         setFormData({

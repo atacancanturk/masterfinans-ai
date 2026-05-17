@@ -3,18 +3,26 @@ import FinancialDataForm from "../components/FinancialDataForm";
 import TransactionModal from "../components/manage-data/TransactionModal";
 import IncomeExpenseTables from "../components/manage-data/IncomeExpenseTables";
 import GoalsAndLiabilitiesTracker from "../components/manage-data/GoalsAndLiabilitiesTracker";
+import TransactionList from "../components/manage-data/TransactionList";
+import TransactionSummaryCards from "../components/manage-data/TransactionSummaryCards";
 import { useFinancialStore } from "../store/useFinancialStore";
+import { useTransactionStore } from "../store/useTransactionStore";
 
 function ManageDataPage() {
     const financialData = useFinancialStore((state) => state.financialData);
+    const transactions = useTransactionStore((state) => state.transactions);
+    const addTransaction = useTransactionStore((state) => state.addTransaction);
+    const deleteTransaction = useTransactionStore(
+        (state) => state.deleteTransaction
+    );
+    const resetTransactions = useTransactionStore(
+        (state) => state.resetTransactions
+    );
+
     const [isTransactionModalOpen, setIsTransactionModalOpen] = useState(false);
-    const [demoTransactions, setDemoTransactions] = useState([]);
 
     function handleSaveTransaction(transaction) {
-        setDemoTransactions((previousTransactions) => [
-            transaction,
-            ...previousTransactions,
-        ]);
+        addTransaction(transaction);
     }
 
     return (
@@ -36,61 +44,38 @@ function ManageDataPage() {
                     </h2>
 
                     <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-400">
-                        Gelir, gider, borç ve birikim hedefi bilgilerini buradan
-                        yönetebilirsin. Güncellenen veriler dashboard, grafikler,
-                        AI asistan ve rapor context’i üzerinde anında etkili olur.
+                        Transaction kayıtları artık Zustand store ve localStorage ile
+                        saklanır. Gelir, gider ve borç işlemlerini ayrı ayrı takip
+                        edebilir, veri yönetimi ekranını daha gerçekçi bir finans
+                        paneli gibi kullanabilirsin.
                     </p>
                 </div>
 
-                <button
-                    type="button"
-                    onClick={() => setIsTransactionModalOpen(true)}
-                    className="w-fit rounded-xl bg-finwise-green px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-green-500/20 transition hover:bg-green-400"
-                >
-                    + Add Transaction
-                </button>
+                <div className="flex flex-wrap gap-3">
+                    <button
+                        type="button"
+                        onClick={() => setIsTransactionModalOpen(true)}
+                        className="w-fit rounded-xl bg-finwise-green px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-green-500/20 transition hover:bg-green-400"
+                    >
+                        + Add Transaction
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={resetTransactions}
+                        className="w-fit rounded-xl border border-slate-700 px-6 py-3 font-semibold text-slate-200 transition hover:border-red-400 hover:text-red-300"
+                    >
+                        Reset Transactions
+                    </button>
+                </div>
             </div>
 
-            {demoTransactions.length > 0 && (
-                <div className="rounded-3xl border border-finwise-blue/30 bg-finwise-blue/10 p-5 shadow-xl">
-                    <p className="text-sm font-semibold text-finwise-blue">
-                        Son Eklenen Demo İşlemler
-                    </p>
+            <TransactionSummaryCards transactions={transactions} />
 
-                    <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-                        {demoTransactions.slice(0, 6).map((transaction) => (
-                            <div
-                                key={transaction.id}
-                                className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4"
-                            >
-                                <div className="flex items-start justify-between gap-3">
-                                    <div>
-                                        <p className="text-sm font-semibold text-white">
-                                            {transaction.title}
-                                        </p>
-                                        <p className="mt-1 text-xs text-slate-500">
-                                            {transaction.category} · {transaction.date}
-                                        </p>
-                                    </div>
-
-                                    <span className="rounded-full border border-slate-700 px-2 py-1 text-xs text-slate-300">
-                                        {transaction.type}
-                                    </span>
-                                </div>
-
-                                <p className="mt-3 text-lg font-bold text-white">
-                                    {transaction.amount.toLocaleString("tr-TR")} TL
-                                </p>
-                            </div>
-                        ))}
-                    </div>
-
-                    <p className="mt-4 text-xs leading-5 text-slate-400">
-                        Bu kayıtlar şimdilik demo state içinde tutulur. Bir sonraki
-                        adımda transaction store ve LocalStorage desteği eklenecek.
-                    </p>
-                </div>
-            )}
+            <TransactionList
+                transactions={transactions}
+                onDelete={deleteTransaction}
+            />
 
             <IncomeExpenseTables financialData={financialData} />
 
