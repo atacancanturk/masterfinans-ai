@@ -37,7 +37,9 @@ function Dashboard({
 
                 <div className="mb-8 grid gap-5 lg:grid-cols-[1fr_2fr]">
                     <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-xl">
-                        <p className="text-sm text-finwise-muted">Financial Health Score</p>
+                        <p className="text-sm text-finwise-muted">
+                            Financial Health Score
+                        </p>
 
                         <div className="mt-4 flex items-center justify-between gap-4">
                             <p className={`text-5xl font-bold ${scoreTextClass}`}>
@@ -67,10 +69,11 @@ function Dashboard({
                         </h3>
 
                         <p className="mt-4 text-sm leading-7 text-slate-300">
-                            CepFinans AI first calculates reliable financial metrics such as
-                            saving rate, debt payment ratio, and essential expense ratio.
-                            These structured results will be sent to Gemini-powered agents to
-                            generate more accurate and personalized financial guidance.
+                            CepFinans AI first calculates reliable financial metrics such
+                            as saving rate, debt payment ratio, and essential expense
+                            ratio. These structured results will be sent to
+                            Gemini-powered agents to generate more accurate and
+                            personalized financial guidance.
                         </p>
                     </div>
                 </div>
@@ -87,8 +90,13 @@ function Dashboard({
                 </div>
 
                 <div className="mt-8">
+                    <GoalPlannerCard financialData={financialData} />
+                </div>
+
+                <div className="mt-8">
                     <DebtAssistantCard financialData={financialData} />
                 </div>
+
                 <div id="ai-assistant" className="mt-8 scroll-mt-8">
                     <AiAssistantPanel financialData={financialData} />
                 </div>
