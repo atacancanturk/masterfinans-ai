@@ -1,10 +1,29 @@
+import { useMemo, useState } from "react";
 import { formatCurrency } from "../../utils/financeCalculations";
 import { getTransactionTone } from "../../utils/transactionCalculations";
 
-function TransactionList({ transactions, onDelete }) {
+function TransactionList({ transactions, onDelete, onEdit }) {
+    const [searchTerm, setSearchTerm] = useState("");
+    const [typeFilter, setTypeFilter] = useState("all");
+
+    const filteredTransactions = useMemo(() => {
+        return transactions.filter((transaction) => {
+            const matchesType =
+                typeFilter === "all" || transaction.type === typeFilter;
+
+            const searchableText = `${transaction.title} ${transaction.category} ${transaction.date}`.toLowerCase();
+
+            const matchesSearch = searchableText.includes(
+                searchTerm.toLowerCase()
+            );
+
+            return matchesType && matchesSearch;
+        });
+    }, [transactions, searchTerm, typeFilter]);
+
     return (
         <div className="rounded-3xl border border-white/5 bg-[#161B26] p-6 shadow-2xl">
-            <div className="mb-5 flex flex-col justify-between gap-3 md:flex-row md:items-center">
+            <div className="mb-5 flex flex-col justify-between gap-3 xl:flex-row xl:items-end">
                 <div>
                     <p className="text-sm font-semibold text-finwise-blue">
                         Transaction Records
@@ -20,20 +39,47 @@ function TransactionList({ transactions, onDelete }) {
                     </p>
                 </div>
 
-                <span className="w-fit rounded-full border border-slate-700 px-3 py-1 text-xs font-semibold text-slate-300">
-                    {transactions.length} kayıt
+                <div className="flex flex-col gap-3 md:flex-row">
+                    <input
+                        type="text"
+                        value={searchTerm}
+                        onChange={(event) => setSearchTerm(event.target.value)}
+                        placeholder="İşlem ara..."
+                        className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-finwise-blue"
+                    />
+
+                    <select
+                        value={typeFilter}
+                        onChange={(event) => setTypeFilter(event.target.value)}
+                        className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none transition focus:border-finwise-blue"
+                    >
+                        <option value="all">Tüm İşlemler</option>
+                        <option value="income">Gelir</option>
+                        <option value="expense">Gider</option>
+                        <option value="debt">Borç</option>
+                    </select>
+                </div>
+            </div>
+
+            <div className="mb-4 flex flex-wrap gap-3">
+                <span className="rounded-full border border-slate-700 px-3 py-1 text-xs font-semibold text-slate-300">
+                    Toplam: {transactions.length} kayıt
+                </span>
+
+                <span className="rounded-full border border-finwise-blue/30 bg-finwise-blue/10 px-3 py-1 text-xs font-semibold text-finwise-blue">
+                    Gösterilen: {filteredTransactions.length} kayıt
                 </span>
             </div>
 
-            {transactions.length === 0 ? (
+            {filteredTransactions.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-slate-700 p-6 text-center">
                     <p className="text-sm text-slate-400">
-                        Henüz transaction kaydı bulunmuyor.
+                        Arama veya filtreye uygun transaction bulunamadı.
                     </p>
                 </div>
             ) : (
                 <div className="overflow-hidden rounded-2xl border border-slate-800">
-                    {transactions.map((transaction) => {
+                    {filteredTransactions.map((transaction) => {
                         const tone = getTransactionTone(transaction.type);
 
                         return (
@@ -67,6 +113,7 @@ function TransactionList({ transactions, onDelete }) {
                                     <div className="flex gap-2 opacity-100 transition-all duration-300 md:opacity-0 md:group-hover:opacity-100">
                                         <button
                                             type="button"
+                                            onClick={() => onEdit(transaction)}
                                             className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-300 transition hover:border-finwise-blue hover:text-finwise-blue"
                                         >
                                             Edit
@@ -88,8 +135,8 @@ function TransactionList({ transactions, onDelete }) {
             )}
 
             <p className="mt-4 text-xs leading-5 text-slate-500">
-                Edit butonu şu anda UI hazırlığıdır. Delete işlemi transaction
-                store üzerinden çalışır.
+                Edit ve Delete işlemleri transaction store üzerinden çalışır. Her
+                değişiklik dashboard ve AI context verisini otomatik günceller.
             </p>
         </div>
     );

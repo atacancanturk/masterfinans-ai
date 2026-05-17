@@ -12,6 +12,9 @@ function ManageDataPage() {
     const financialData = useFinancialStore((state) => state.financialData);
     const transactions = useTransactionStore((state) => state.transactions);
     const addTransaction = useTransactionStore((state) => state.addTransaction);
+    const updateTransaction = useTransactionStore(
+        (state) => state.updateTransaction
+    );
     const deleteTransaction = useTransactionStore(
         (state) => state.deleteTransaction
     );
@@ -23,8 +26,29 @@ function ManageDataPage() {
     );
 
     const [isTransactionModalOpen, setIsTransactionModalOpen] = useState(false);
+    const [transactionToEdit, setTransactionToEdit] = useState(null);
+
+    function handleOpenAddModal() {
+        setTransactionToEdit(null);
+        setIsTransactionModalOpen(true);
+    }
+
+    function handleOpenEditModal(transaction) {
+        setTransactionToEdit(transaction);
+        setIsTransactionModalOpen(true);
+    }
+
+    function handleCloseModal() {
+        setIsTransactionModalOpen(false);
+        setTransactionToEdit(null);
+    }
 
     function handleSaveTransaction(transaction) {
+        if (transactionToEdit) {
+            updateTransaction(transactionToEdit.id, transaction);
+            return;
+        }
+
         addTransaction(transaction);
     }
 
@@ -32,8 +56,9 @@ function ManageDataPage() {
         <section className="space-y-8">
             <TransactionModal
                 isOpen={isTransactionModalOpen}
-                onClose={() => setIsTransactionModalOpen(false)}
+                onClose={handleCloseModal}
                 onSave={handleSaveTransaction}
+                transactionToEdit={transactionToEdit}
             />
 
             <div className="flex flex-col justify-between gap-4 rounded-3xl border border-white/5 bg-[#161B26] p-6 shadow-2xl lg:flex-row lg:items-center">
@@ -47,17 +72,17 @@ function ManageDataPage() {
                     </h2>
 
                     <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-400">
-                        Transaction kayıtları artık Zustand store ve localStorage ile
-                        saklanır. Gelir, gider ve borç işlemlerini ayrı ayrı takip
-                        edebilir, veri yönetimi ekranını daha gerçekçi bir finans
-                        paneli gibi kullanabilirsin.
+                        Transaction kayıtları Zustand store ve localStorage ile
+                        saklanır. Gelir, gider ve borç işlemlerinde yapılan
+                        ekleme, silme ve güncelleme işlemleri dashboard metriklerini
+                        ve AI context verisini otomatik olarak günceller.
                     </p>
                 </div>
 
                 <div className="flex flex-wrap gap-3">
                     <button
                         type="button"
-                        onClick={() => setIsTransactionModalOpen(true)}
+                        onClick={handleOpenAddModal}
                         className="w-fit rounded-xl bg-finwise-green px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-green-500/20 transition hover:bg-green-400"
                     >
                         + Add Transaction
@@ -86,6 +111,7 @@ function ManageDataPage() {
             <TransactionList
                 transactions={transactions}
                 onDelete={deleteTransaction}
+                onEdit={handleOpenEditModal}
             />
 
             <IncomeExpenseTables financialData={financialData} />

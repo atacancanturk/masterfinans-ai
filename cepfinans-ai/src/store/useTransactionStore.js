@@ -35,6 +35,22 @@ export const useTransactionStore = create((set, get) => ({
         syncFinancialDataWithTransactions(updatedTransactions);
     },
 
+    updateTransaction: (transactionId, updatedTransaction) => {
+        const updatedTransactions = get().transactions.map((transaction) =>
+            transaction.id === transactionId
+                ? {
+                      ...transaction,
+                      ...updatedTransaction,
+                      id: transactionId,
+                  }
+                : transaction
+        );
+
+        saveTransactions(updatedTransactions);
+        set({ transactions: updatedTransactions });
+        syncFinancialDataWithTransactions(updatedTransactions);
+    },
+
     deleteTransaction: (transactionId) => {
         const updatedTransactions = get().transactions.filter(
             (transaction) => transaction.id !== transactionId

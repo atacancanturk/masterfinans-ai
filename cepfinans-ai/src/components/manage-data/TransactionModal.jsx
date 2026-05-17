@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const categories = [
     "Maaş",
@@ -15,14 +15,35 @@ const categories = [
     "Diğer",
 ];
 
-function TransactionModal({ isOpen, onClose, onSave }) {
-    const [formData, setFormData] = useState({
-        title: "",
-        category: "Market",
-        amount: "",
-        type: "expense",
-        date: new Date().toISOString().slice(0, 10),
-    });
+const emptyFormData = {
+    title: "",
+    category: "Market",
+    amount: "",
+    type: "expense",
+    date: new Date().toISOString().slice(0, 10),
+};
+
+function TransactionModal({ isOpen, onClose, onSave, transactionToEdit }) {
+    const [formData, setFormData] = useState(emptyFormData);
+    const [errorMessage, setErrorMessage] = useState("");
+
+    const isEditMode = Boolean(transactionToEdit);
+
+    useEffect(() => {
+        if (transactionToEdit) {
+            setFormData({
+                title: transactionToEdit.title,
+                category: transactionToEdit.category,
+                amount: transactionToEdit.amount,
+                type: transactionToEdit.type,
+                date: transactionToEdit.date,
+            });
+        } else {
+            setFormData(emptyFormData);
+        }
+
+        setErrorMessage("");
+    }, [transactionToEdit, isOpen]);
 
     if (!isOpen) {
         return null;
@@ -31,20 +52,37 @@ function TransactionModal({ isOpen, onClose, onSave }) {
     function handleChange(event) {
         const { name, value } = event.target;
 
+        setErrorMessage("");
+
         setFormData((previousData) => ({
             ...previousData,
             [name]: value,
         }));
     }
 
-    function handleSubmit(event) {
-        event.preventDefault();
-
+    function validateForm() {
         if (!formData.title.trim()) {
-            return;
+            return "İşlem adı boş bırakılamaz.";
         }
 
         if (!formData.amount || Number(formData.amount) <= 0) {
+            return "Tutar 0'dan büyük olmalıdır.";
+        }
+
+        if (!formData.date) {
+            return "Tarih seçilmelidir.";
+        }
+
+        return "";
+    }
+
+    function handleSubmit(event) {
+        event.preventDefault();
+
+        const validationError = validateForm();
+
+        if (validationError) {
+            setErrorMessage(validationError);
             return;
         }
 
@@ -53,14 +91,8 @@ function TransactionModal({ isOpen, onClose, onSave }) {
             amount: Number(formData.amount),
         });
 
-        setFormData({
-            title: "",
-            category: "Market",
-            amount: "",
-            type: "expense",
-            date: new Date().toISOString().slice(0, 10),
-        });
-
+        setFormData(emptyFormData);
+        setErrorMessage("");
         onClose();
     }
 
@@ -70,16 +102,19 @@ function TransactionModal({ isOpen, onClose, onSave }) {
                 <div className="mb-6 flex items-start justify-between gap-4">
                     <div>
                         <p className="text-sm font-semibold text-finwise-green">
-                            Yeni İşlem
+                            {isEditMode ? "İşlem Düzenle" : "Yeni İşlem"}
                         </p>
 
                         <h3 className="mt-2 text-2xl font-bold text-white">
-                            Finansal işlem ekle
+                            {isEditMode
+                                ? "Finansal işlemi güncelle"
+                                : "Finansal işlem ekle"}
                         </h3>
 
                         <p className="mt-2 text-sm leading-6 text-slate-400">
-                            Bu modal şu an demo transaction kaydı oluşturur. Bir sonraki
-                            adımda bu kayıtlar store ve tablo yapısına bağlanacak.
+                            İşlem bilgileri güncellendiğinde transaction store,
+                            LocalStorage ve dashboard metrikleri otomatik olarak
+                            güncellenir.
                         </p>
                     </div>
 
@@ -91,6 +126,12 @@ function TransactionModal({ isOpen, onClose, onSave }) {
                         ×
                     </button>
                 </div>
+
+                {errorMessage && (
+                    <div className="mb-5 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm leading-6 text-red-300">
+                        {errorMessage}
+                    </div>
+                )}
 
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                     <label className="block">
@@ -191,7 +232,7 @@ function TransactionModal({ isOpen, onClose, onSave }) {
                             type="submit"
                             className="rounded-xl bg-finwise-green px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-green-500/20 transition hover:bg-green-400"
                         >
-                            İşlemi Ekle
+                            {isEditMode ? "İşlemi Güncelle" : "İşlemi Ekle"}
                         </button>
                     </div>
                 </form>
