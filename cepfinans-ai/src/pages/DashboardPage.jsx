@@ -1,86 +1,64 @@
-import DashboardHeader from "../components/DashboardHeader";
-import FinancialSummaryGrid from "../components/FinancialSummaryGrid";
-import ExpenseChart from "../components/ExpenseChart";
-import TopSpendingCard from "../components/TopSpendingCard";
-import RiskyCategoriesPanel from "../components/RiskyCategoriesPanel";
+import IncomeCard from "../components/dashboard/IncomeCard";
+import ExpenseCard from "../components/dashboard/ExpenseCard";
+import SavingsCard from "../components/dashboard/SavingsCard";
+import SpendingDonutChart from "../components/dashboard/SpendingDonutChart";
+import CategoryLimitTracker from "../components/dashboard/CategoryLimitTracker";
+import FinancialHealthGauge from "../components/dashboard/FinancialHealthGauge";
+import MiniAIFeed from "../components/dashboard/MiniAIFeed";
 import GoalPlannerCard from "../components/GoalPlannerCard";
 import DebtAssistantCard from "../components/DebtAssistantCard";
 import { useFinancialStore } from "../store/useFinancialStore";
-import {
-    calculateFinancialHealthScore,
-    getScoreLabel,
-    getScoreDescription,
-    getScoreBadgeClass,
-    getScoreTextClass,
-} from "../utils/scoreCalculator";
 
 function DashboardPage() {
     const financialData = useFinancialStore((state) => state.financialData);
 
-    const financialHealthScore = calculateFinancialHealthScore(financialData);
-    const scoreLabel = getScoreLabel(financialHealthScore);
-    const scoreDescription = getScoreDescription(financialHealthScore);
-    const scoreBadgeClass = getScoreBadgeClass(financialHealthScore);
-    const scoreTextClass = getScoreTextClass(financialHealthScore);
-
     return (
         <section className="space-y-8">
-            <DashboardHeader />
-
-            <div className="grid gap-5 lg:grid-cols-[1fr_2fr]">
-                <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-xl">
-                    <p className="text-sm text-finwise-muted">
-                        Finansal Sağlık Skoru
+            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+                <div>
+                    <p className="inline-flex rounded-full border border-finwise-green/40 bg-finwise-green/10 px-4 py-2 text-sm font-medium text-finwise-green">
+                        Premium Finansal Dashboard
                     </p>
 
-                    <div className="mt-4 flex items-center justify-between gap-4">
-                        <p className={`text-5xl font-bold ${scoreTextClass}`}>
-                            {financialHealthScore}
-                            <span className="text-2xl text-slate-500"> / 100</span>
-                        </p>
+                    <h2 className="mt-4 text-4xl font-bold tracking-tight text-white">
+                        Aylık finansal görünümün
+                    </h2>
 
-                        <span
-                            className={`rounded-full px-4 py-2 text-sm font-semibold ${scoreBadgeClass}`}
-                        >
-                            {scoreLabel}
-                        </span>
-                    </div>
-
-                    <p className="mt-5 text-sm leading-6 text-slate-300">
-                        {scoreDescription}
+                    <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-400">
+                        Gelir, gider, birikim, borç ve hedef metriklerini tek
+                        ekranda analiz ederek hızlı karar almanı sağlar.
                     </p>
                 </div>
 
-                <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-xl">
-                    <p className="text-sm font-semibold text-finwise-blue">
-                        AI İçin Hazır Finansal Bağlam
+                <div className="rounded-2xl border border-white/5 bg-[#161B26] px-5 py-4">
+                    <p className="text-xs uppercase tracking-wide text-slate-500">
+                        Veri Kaynağı
                     </p>
-
-                    <h3 className="mt-3 text-2xl font-bold text-white">
-                        Kişiselleştirilmiş öneriler için yapılandırılmış metrikler
-                    </h3>
-
-                    <p className="mt-4 text-sm leading-7 text-slate-300">
-                        CepFinans AI önce birikim oranı, borç ödeme oranı ve temel
-                        gider oranı gibi finansal metrikleri hesaplar. Bu yapılandırılmış
-                        sonuçlar Gemini destekli ajanlara gönderilerek daha doğru ve
-                        kişiselleştirilmiş öneriler üretir.
+                    <p className="mt-1 text-sm font-semibold text-white">
+                        LocalStorage + Finansal Hesaplama Motoru
                     </p>
                 </div>
             </div>
 
-            <FinancialSummaryGrid financialData={financialData} />
+            <div className="grid gap-5 lg:grid-cols-3">
+                <IncomeCard financialData={financialData} />
+                <ExpenseCard financialData={financialData} />
+                <SavingsCard financialData={financialData} />
+            </div>
 
-            <div className="grid gap-5 xl:grid-cols-[2fr_1fr]">
-                <ExpenseChart financialData={financialData} />
+            <div className="grid gap-6 lg:grid-cols-3">
+                <div className="space-y-6 lg:col-span-2">
+                    <SpendingDonutChart financialData={financialData} />
+                    <CategoryLimitTracker financialData={financialData} />
+                </div>
 
-                <div className="space-y-5">
-                    <TopSpendingCard financialData={financialData} />
-                    <RiskyCategoriesPanel financialData={financialData} />
+                <div className="space-y-6">
+                    <FinancialHealthGauge financialData={financialData} />
+                    <MiniAIFeed financialData={financialData} />
                 </div>
             </div>
 
-            <div className="grid gap-5 xl:grid-cols-2">
+            <div className="grid gap-6 xl:grid-cols-2">
                 <GoalPlannerCard financialData={financialData} />
                 <DebtAssistantCard financialData={financialData} />
             </div>
