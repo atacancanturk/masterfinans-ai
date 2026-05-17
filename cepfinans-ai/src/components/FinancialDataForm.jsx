@@ -68,33 +68,32 @@ function handleReset() {
     <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-xl">
       <div className="mb-6">
         <p className="text-sm font-semibold text-finwise-green">
-          Financial Data Input
+          Finansal Veri Girişi
         </p>
 
         <h3 className="mt-2 text-2xl font-bold text-white">
-          Update your monthly financial data
+          Aylık finansal verilerinizi güncelleyin
         </h3>
 
         <p className="mt-2 text-sm leading-6 text-slate-400">
-          Enter your income, expenses, debts, and saving goal. CepFinans AI will
-          instantly update the dashboard using these values.
+          Gelir, gider, borç ve birikim hedefinizi girin. CepFinans AI bu değerleri kullanarak panoyu anında güncelleyecektir.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-8">
         <section>
-          <h4 className="mb-4 text-lg font-semibold text-white">Income</h4>
+          <h4 className="mb-4 text-lg font-semibold text-white">Gelir</h4>
 
           <div className="grid gap-4 md:grid-cols-2">
             <FormInput
-              label="Monthly Salary"
+              label="Aylık Maaş"
               name="monthlySalary"
               value={formData.income.monthlySalary}
               onChange={handleIncomeChange}
             />
 
             <FormInput
-              label="Additional Income"
+              label="Ek Gelir"
               name="additionalIncome"
               value={formData.income.additionalIncome}
               onChange={handleIncomeChange}
@@ -103,67 +102,67 @@ function handleReset() {
         </section>
 
         <section>
-          <h4 className="mb-4 text-lg font-semibold text-white">Expenses</h4>
+          <h4 className="mb-4 text-lg font-semibold text-white">Giderler</h4>
 
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             <FormInput
-              label="Rent"
+              label="Kiracı"
               name="rent"
               value={formData.expenses.rent}
               onChange={handleExpenseChange}
             />
 
             <FormInput
-              label="Groceries"
+              label="Market"
               name="groceries"
               value={formData.expenses.groceries}
               onChange={handleExpenseChange}
             />
 
             <FormInput
-              label="Transportation"
+              label="Ulaşım"
               name="transportation"
               value={formData.expenses.transportation}
               onChange={handleExpenseChange}
             />
 
             <FormInput
-              label="Bills"
+              label="Faturalar"
               name="bills"
               value={formData.expenses.bills}
               onChange={handleExpenseChange}
             />
 
             <FormInput
-              label="Entertainment"
+              label="Eğlence"
               name="entertainment"
               value={formData.expenses.entertainment}
               onChange={handleExpenseChange}
             />
 
             <FormInput
-              label="Education"
+              label="Eğitim"
               name="education"
               value={formData.expenses.education}
               onChange={handleExpenseChange}
             />
 
             <FormInput
-              label="Health"
+              label="Sağlık"
               name="health"
               value={formData.expenses.health}
               onChange={handleExpenseChange}
             />
 
             <FormInput
-              label="Shopping"
+              label="Alışveriş"
               name="shopping"
               value={formData.expenses.shopping}
               onChange={handleExpenseChange}
             />
 
             <FormInput
-              label="Other"
+              label="Diğer"
               name="other"
               value={formData.expenses.other}
               onChange={handleExpenseChange}
@@ -172,32 +171,32 @@ function handleReset() {
         </section>
 
         <section>
-          <h4 className="mb-4 text-lg font-semibold text-white">Debt</h4>
+          <h4 className="mb-4 text-lg font-semibold text-white">Borç</h4>
 
           <div className="grid gap-4 md:grid-cols-2">
             <FormInput
-              label="Credit Card Debt"
+              label="Kredi Kartı Borcu"
               name="creditCardDebt"
               value={formData.debt.creditCardDebt}
               onChange={handleDebtChange}
             />
 
             <FormInput
-              label="Loan Debt"
+              label="Kredi Borcu"
               name="loanDebt"
               value={formData.debt.loanDebt}
               onChange={handleDebtChange}
             />
 
             <FormInput
-              label="Other Debt"
+              label="Diğer Borçlar"
               name="otherDebt"
               value={formData.debt.otherDebt}
               onChange={handleDebtChange}
             />
 
             <FormInput
-              label="Monthly Debt Payment"
+              label="Aylık Borç Ödemesi"
               name="monthlyDebtPayment"
               value={formData.debt.monthlyDebtPayment}
               onChange={handleDebtChange}
@@ -206,11 +205,11 @@ function handleReset() {
         </section>
 
         <section>
-          <h4 className="mb-4 text-lg font-semibold text-white">Saving Goal</h4>
+          <h4 className="mb-4 text-lg font-semibold text-white">Birikim Hedefi</h4>
 
           <div className="grid gap-4 md:grid-cols-2">
             <FormInput
-              label="Goal Title"
+              label="Hedef Başlığı"
               name="title"
               type="text"
               min={undefined}
@@ -219,21 +218,21 @@ function handleReset() {
             />
 
             <FormInput
-              label="Target Amount"
+              label="Hedef Tutarı"
               name="targetAmount"
               value={formData.savingGoal.targetAmount}
               onChange={handleGoalChange}
             />
 
             <FormInput
-              label="Current Saving"
+              label="Mevcut Birikim"
               name="currentSaving"
               value={formData.savingGoal.currentSaving}
               onChange={handleGoalChange}
             />
 
             <FormInput
-              label="Target Month"
+              label="Hedef Ay"
               name="targetMonth"
               value={formData.savingGoal.targetMonth}
               onChange={handleGoalChange}
@@ -246,7 +245,7 @@ function handleReset() {
             type="submit"
             className="rounded-xl bg-finwise-green px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-green-500/20 transition hover:bg-green-400"
           >
-            Update Dashboard
+            Panoyu Güncelle
           </button>
 
           <button
@@ -254,7 +253,7 @@ function handleReset() {
             onClick={handleReset}
             className="rounded-xl border border-slate-700 px-6 py-3 font-semibold text-slate-200 transition hover:border-red-400 hover:text-red-400"
           >
-            Reset Demo Data
+            Demo Verilerini Sıfırla
           </button>
         </div>
       </form>
