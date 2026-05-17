@@ -17,14 +17,14 @@ function HeroSection() {
 
       <div className="mt-8 flex flex-wrap gap-4">
         <a
-          href="#dashboard"
+          href="/dashboard"
           className="rounded-xl bg-finwise-green px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-green-500/20 transition hover:bg-green-400"
         >
           Dashboard’u Aç
         </a>
 
         <a
-          href="#ai-assistant"
+          href="/ai-analyst"
           className="rounded-xl border border-slate-700 px-6 py-3 font-semibold text-slate-200 transition hover:border-finwise-blue hover:text-finwise-blue"
         >
           AI Asistan’a Sor

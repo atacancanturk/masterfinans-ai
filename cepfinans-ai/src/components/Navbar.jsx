@@ -12,21 +12,21 @@ function Navbar() {
 
       <nav className="flex flex-wrap gap-3 text-sm">
         <a
-          href="#dashboard"
+          href="/dashboard"
           className="rounded-full border border-slate-700 px-4 py-2 font-medium text-slate-300 transition hover:border-finwise-blue hover:text-finwise-blue"
         >
           Dashboard
         </a>
 
         <a
-          href="#ai-assistant"
+          href="/ai-analyst"
           className="rounded-full border border-slate-700 px-4 py-2 font-medium text-slate-300 transition hover:border-finwise-blue hover:text-finwise-blue"
         >
           AI Asistan
         </a>
 
         <a
-          href="#financial-form"
+          href="/manage-data"
           className="rounded-full border border-slate-700 px-4 py-2 font-medium text-slate-300 transition hover:border-finwise-blue hover:text-finwise-blue"
         >
           Verileri Düzenle
