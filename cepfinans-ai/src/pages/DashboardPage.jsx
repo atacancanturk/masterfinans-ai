@@ -12,9 +12,12 @@ import MiniAIFeed from "../components/dashboard/MiniAIFeed";
 import GoalPlannerCard from "../components/GoalPlannerCard";
 import DebtAssistantCard from "../components/DebtAssistantCard";
 import { useFinancialStore } from "../store/useFinancialStore";
+import AnomalyInsightCard from "../components/dashboard/AnomalyInsightCard";
+import { useTransactionStore } from "../store/useTransactionStore";
 
 function DashboardPage() {
     const financialData = useFinancialStore((state) => state.financialData);
+    const transactions = useTransactionStore((state) => state.transactions);
 
     return (
         <section className="space-y-8">
@@ -61,6 +64,8 @@ function DashboardPage() {
                     <MiniAIFeed financialData={financialData} />
                 </div>
             </div>
+
+            <AnomalyInsightCard transactions={transactions} />
 
             <div className="grid gap-6 xl:grid-cols-2">
                 <GoalPlannerCard financialData={financialData} />
