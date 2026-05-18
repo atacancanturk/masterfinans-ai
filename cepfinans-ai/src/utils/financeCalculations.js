@@ -130,19 +130,19 @@ export function formatPercentage(value) {
 }
 
 export function formatCategoryName(category) {
-    const categoryNames = {
-        rent: "Kira",
-        groceries: "Market",
-        transportation: "Ulaşım",
-        bills: "Faturalar",
-        entertainment: "Eğlence",
-        education: "Eğitim",
-        health: "Sağlık",
-        shopping: "Alışveriş",
-        other: "Diğer",
-    };
+  const categoryNames = {
+    rent: "Kira",
+    groceries: "Market",
+    transportation: "Ulaşım",
+    bills: "Faturalar",
+    entertainment: "Eğlence",
+    education: "Eğitim",
+    health: "Sağlık",
+    shopping: "Alışveriş",
+    other: "Diğer",
+  };
 
-    return categoryNames[category] || category;
+  return categoryNames[category] || category;
 }
 
 export function getExpenseChartData(financialData) {
