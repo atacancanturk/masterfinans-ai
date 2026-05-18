@@ -1,3 +1,7 @@
+import {
+  normalizeAIResponse,
+  createFallbackAIResponse,
+} from "../utils/aiResponseNormalizer.js";
 import { GoogleGenAI } from "@google/genai";
 
 const GEMINI_MODEL = "gemini-2.5-flash";
@@ -76,29 +80,6 @@ function cleanJsonResponse(responseText) {
     .trim();
 }
 
-function createFallbackAIResponse(rawText) {
-  return {
-    summary:
-      "AI cevabı yapılandırılmış formatta alınamadı, ancak sistem güvenli bir yedek cevap oluşturdu.",
-    riskLevel: "medium",
-    findings: [
-      rawText ||
-        "AI cevabı beklenen formatta alınamadı. Finansal metrikler dashboard üzerinden incelenebilir.",
-    ],
-    recommendations: [
-      "Gelir, gider, borç ödeme oranı ve birikim hedefinizi birlikte değerlendirin.",
-      "Bu ayki en yüksek harcama kategorinizi kontrol edin.",
-      "Büyük harcama kararlarından önce finansal simülatörü kullanın.",
-    ],
-    weeklyActionPlan: [
-      "Bu hafta harcama kategorilerinizi gözden geçirin.",
-      "Esnek harcamalarınızdan azaltılabilecek bir alan belirleyin.",
-    ],
-    warning:
-      "Bu çıktı bilgilendirme amaçlıdır ve yatırım tavsiyesi değildir.",
-  };
-}
-
 export async function generateFinancialAdvice(
   userQuestion,
   financialContext,
@@ -158,6 +139,14 @@ Cevabı kesinlikle şu JSON formatında döndür:
     "Bu hafta yapılacak aksiyon 1",
     "Bu hafta yapılacak aksiyon 2"
   ],
+  "weeklyMissions": [
+    {
+      "id": 1,
+      "task": "Bu hafta uygulanabilecek küçük finansal görev.",
+      "points": 20,
+      "completed": false
+    }
+  ],
   "warning": "Kısa dikkat notu. Yatırım tavsiyesi olmadığını belirt."
 }
 `;
@@ -178,7 +167,8 @@ Cevabı kesinlikle şu JSON formatında döndür:
   const cleanedText = cleanJsonResponse(responseText);
 
   try {
-    return JSON.parse(cleanedText);
+    const parsedResponse = JSON.parse(cleanedText);
+    return normalizeAIResponse(parsedResponse);
   } catch (error) {
     console.error("AI JSON parse error:", error.message);
     return createFallbackAIResponse(responseText);
@@ -246,10 +236,19 @@ En fazla 2 cümle yaz. Genel durumu özetle. Yatırım tavsiyesi olmadığını 
       contents: prompt,
     },
     {
-      maxRetries: 2,
-      retryDelayMs: 1500,
+      maxRetries: 1,
+      retryDelayMs: 1200,
     }
   );
 
-  return response.text;
+  const responseText = response.text;
+  const cleanedText = cleanJsonResponse(responseText);
+
+  try {
+    const parsedResponse = JSON.parse(cleanedText);
+    return normalizeAIResponse(parsedResponse);
+  } catch (error) {
+    console.error("AI JSON parse error:", error.message);
+    return createFallbackAIResponse(responseText);
+  }
 }
