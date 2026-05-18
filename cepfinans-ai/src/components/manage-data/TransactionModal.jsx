@@ -1,19 +1,26 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-const categories = [
-    "Maaş",
-    "Ek Gelir",
-    "Kira",
-    "Market",
-    "Ulaşım",
-    "Faturalar",
-    "Eğlence",
-    "Eğitim",
-    "Sağlık",
-    "Alışveriş",
-    "Borç Ödemesi",
-    "Diğer",
-];
+const categoryOptionsByType = {
+    income: ["Maaş", "Ek Gelir"],
+    expense: [
+        "Kira",
+        "Market",
+        "Ulaşım",
+        "Faturalar",
+        "Eğlence",
+        "Eğitim",
+        "Sağlık",
+        "Alışveriş",
+        "Diğer",
+    ],
+    debt: ["Borç Ödemesi"],
+};
+
+const typeLabels = {
+    income: "Gelir",
+    expense: "Gider",
+    debt: "Borç",
+};
 
 const emptyFormData = {
     title: "",
@@ -23,20 +30,41 @@ const emptyFormData = {
     date: new Date().toISOString().slice(0, 10),
 };
 
+function getValidCategoryForType(type, currentCategory) {
+    const options = categoryOptionsByType[type] || categoryOptionsByType.expense;
+
+    if (options.includes(currentCategory)) {
+        return currentCategory;
+    }
+
+    return options[0];
+}
+
 function TransactionModal({ isOpen, onClose, onSave, transactionToEdit }) {
     const [formData, setFormData] = useState(emptyFormData);
     const [errorMessage, setErrorMessage] = useState("");
 
     const isEditMode = Boolean(transactionToEdit);
 
+    const availableCategories = useMemo(() => {
+        return categoryOptionsByType[formData.type] || categoryOptionsByType.expense;
+    }, [formData.type]);
+
     useEffect(() => {
         if (transactionToEdit) {
+            const editType = transactionToEdit.type || "expense";
+
             setFormData({
-                title: transactionToEdit.title,
-                category: transactionToEdit.category,
-                amount: transactionToEdit.amount,
-                type: transactionToEdit.type,
-                date: transactionToEdit.date,
+                title: transactionToEdit.title || "",
+                category: getValidCategoryForType(
+                    editType,
+                    transactionToEdit.category
+                ),
+                amount: transactionToEdit.amount || "",
+                type: editType,
+                date:
+                    transactionToEdit.date ||
+                    new Date().toISOString().slice(0, 10),
             });
         } else {
             setFormData(emptyFormData);
@@ -53,6 +81,16 @@ function TransactionModal({ isOpen, onClose, onSave, transactionToEdit }) {
         const { name, value } = event.target;
 
         setErrorMessage("");
+
+        if (name === "type") {
+            setFormData((previousData) => ({
+                ...previousData,
+                type: value,
+                category: getValidCategoryForType(value, previousData.category),
+            }));
+
+            return;
+        }
 
         setFormData((previousData) => ({
             ...previousData,
@@ -71,6 +109,12 @@ function TransactionModal({ isOpen, onClose, onSave, transactionToEdit }) {
 
         if (!formData.date) {
             return "Tarih seçilmelidir.";
+        }
+
+        const validCategories = categoryOptionsByType[formData.type] || [];
+
+        if (!validCategories.includes(formData.category)) {
+            return "Seçilen kategori işlem tipiyle uyumlu değildir.";
         }
 
         return "";
@@ -118,9 +162,9 @@ function TransactionModal({ isOpen, onClose, onSave, transactionToEdit }) {
                         </h3>
 
                         <p className="mt-2 text-sm leading-6 text-slate-400">
-                            İşlem bilgileri güncellendiğinde transaction store,
-                            LocalStorage ve dashboard metrikleri otomatik olarak
-                            güncellenir.
+                            İşlem tipi seçildiğinde kategori listesi otomatik olarak
+                            uyumlu hale gelir. Böylece gelir, gider ve borç kayıtları
+                            dashboard hesaplamalarına doğru şekilde yansır.
                         </p>
                     </div>
 
@@ -158,43 +202,6 @@ function TransactionModal({ isOpen, onClose, onSave, transactionToEdit }) {
                     <div className="grid gap-4 md:grid-cols-2">
                         <label className="block">
                             <span className="text-sm font-medium text-slate-300">
-                                Kategori
-                            </span>
-
-                            <select
-                                name="category"
-                                value={formData.category}
-                                onChange={handleChange}
-                                className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none transition focus:border-finwise-blue"
-                            >
-                                {categories.map((category) => (
-                                    <option key={category} value={category}>
-                                        {category}
-                                    </option>
-                                ))}
-                            </select>
-                        </label>
-
-                        <label className="block">
-                            <span className="text-sm font-medium text-slate-300">
-                                Tutar
-                            </span>
-
-                            <input
-                                type="number"
-                                min="1"
-                                name="amount"
-                                value={formData.amount}
-                                onChange={handleChange}
-                                placeholder="Örn: 2500"
-                                className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-finwise-blue"
-                            />
-                        </label>
-                    </div>
-
-                    <div className="grid gap-4 md:grid-cols-2">
-                        <label className="block">
-                            <span className="text-sm font-medium text-slate-300">
                                 İşlem tipi
                             </span>
 
@@ -212,6 +219,43 @@ function TransactionModal({ isOpen, onClose, onSave, transactionToEdit }) {
 
                         <label className="block">
                             <span className="text-sm font-medium text-slate-300">
+                                Kategori
+                            </span>
+
+                            <select
+                                name="category"
+                                value={formData.category}
+                                onChange={handleChange}
+                                className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none transition focus:border-finwise-blue"
+                            >
+                                {availableCategories.map((category) => (
+                                    <option key={category} value={category}>
+                                        {category}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+                    </div>
+
+                    <div className="grid gap-4 md:grid-cols-2">
+                        <label className="block">
+                            <span className="text-sm font-medium text-slate-300">
+                                Tutar
+                            </span>
+
+                            <input
+                                type="number"
+                                min="1"
+                                name="amount"
+                                value={formData.amount}
+                                onChange={handleChange}
+                                placeholder="Örn: 2500"
+                                className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-finwise-blue"
+                            />
+                        </label>
+
+                        <label className="block">
+                            <span className="text-sm font-medium text-slate-300">
                                 Tarih
                             </span>
 
@@ -223,6 +267,24 @@ function TransactionModal({ isOpen, onClose, onSave, transactionToEdit }) {
                                 className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none transition focus:border-finwise-blue"
                             />
                         </label>
+                    </div>
+
+                    <div className="rounded-2xl border border-finwise-blue/20 bg-finwise-blue/5 p-4">
+                        <p className="text-sm font-semibold text-finwise-blue">
+                            Veri doğruluğu kontrolü
+                        </p>
+
+                        <p className="mt-2 text-sm leading-6 text-slate-400">
+                            Seçili işlem tipi:{" "}
+                            <span className="font-semibold text-white">
+                                {typeLabels[formData.type]}
+                            </span>
+                            . Bu işlem tipi için kullanılabilir kategori sayısı:{" "}
+                            <span className="font-semibold text-white">
+                                {availableCategories.length}
+                            </span>
+                            .
+                        </p>
                     </div>
 
                     <div className="flex flex-wrap justify-end gap-3 border-t border-slate-800 pt-5">

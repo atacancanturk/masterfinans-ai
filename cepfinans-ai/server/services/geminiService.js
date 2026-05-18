@@ -1,9 +1,9 @@
-import { createAgentPrompt } from "./agentPromptFactory.js";
+import { GoogleGenAI } from "@google/genai";
 import {
   normalizeAIResponse,
   createFallbackAIResponse,
 } from "../utils/aiResponseNormalizer.js";
-import { GoogleGenAI } from "@google/genai";
+import { createAgentPrompt } from "./agentPromptFactory.js";
 
 const GEMINI_MODEL = "gemini-2.5-flash";
 const AI_TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS || 25000);
@@ -74,8 +74,24 @@ async function generateContentWithRetry(ai, requestConfig, options = {}) {
   throw lastError;
 }
 
-function cleanJsonResponse(responseText) {
-  return responseText
+function getGeminiResponseText(response) {
+  if (!response) {
+    return "";
+  }
+
+  if (typeof response.text === "function") {
+    return response.text();
+  }
+
+  if (typeof response.text === "string") {
+    return response.text;
+  }
+
+  return "";
+}
+
+function cleanJsonResponse(responseText = "") {
+  return String(responseText)
     .replace(/```json/g, "")
     .replace(/```/g, "")
     .trim();
@@ -88,7 +104,7 @@ export async function generateFinancialAdvice(
 ) {
   const ai = getGeminiClient();
 
-  const { prompt } = createAgentPrompt({
+  const { prompt, agentDecision } = createAgentPrompt({
     selectedAgent,
     financialContext,
     userQuestion,
@@ -106,15 +122,37 @@ export async function generateFinancialAdvice(
     }
   );
 
-  const responseText = response.text;
+  const responseText = getGeminiResponseText(response);
   const cleanedText = cleanJsonResponse(responseText);
+
+  if (!cleanedText) {
+    const fallbackResponse = createFallbackAIResponse(
+      "AI cevabı boş döndü. Lütfen birkaç saniye sonra tekrar deneyin."
+    );
+
+    return {
+      ...fallbackResponse,
+      agentDecision,
+    };
+  }
 
   try {
     const parsedResponse = JSON.parse(cleanedText);
-    return normalizeAIResponse(parsedResponse);
+    const normalizedResponse = normalizeAIResponse(parsedResponse);
+
+    return {
+      ...normalizedResponse,
+      agentDecision: normalizedResponse.agentDecision || agentDecision,
+    };
   } catch (error) {
     console.error("AI JSON parse error:", error.message);
-    return createFallbackAIResponse(responseText);
+
+    const fallbackResponse = createFallbackAIResponse(responseText);
+
+    return {
+      ...fallbackResponse,
+      agentDecision,
+    };
   }
 }
 
@@ -144,6 +182,9 @@ Kesin kurallar:
 - Madde listeleri kısa olsun.
 - Gereksiz giriş ve kapanış cümlesi yazma.
 - "Merhaba", "hazırım", "başarılar dilerim" gibi sohbet cümleleri kullanma.
+- Sadece düz metin/Markdown rapor döndür.
+- JSON döndürme.
+- Kod bloğu kullanma.
 
 Financial Context:
 ${JSON.stringify(financialContext, null, 2)}
@@ -179,19 +220,16 @@ En fazla 2 cümle yaz. Genel durumu özetle. Yatırım tavsiyesi olmadığını 
       contents: prompt,
     },
     {
-      maxRetries: 1,
-      retryDelayMs: 1200,
+      maxRetries: 2,
+      retryDelayMs: 1500,
     }
   );
 
-  const responseText = response.text;
-  const cleanedText = cleanJsonResponse(responseText);
+  const responseText = getGeminiResponseText(response);
 
-  try {
-    const parsedResponse = JSON.parse(cleanedText);
-    return normalizeAIResponse(parsedResponse);
-  } catch (error) {
-    console.error("AI JSON parse error:", error.message);
-    return createFallbackAIResponse(responseText);
+  if (!responseText) {
+    throw new Error("AI monthly report response is empty.");
   }
+
+  return responseText;
 }

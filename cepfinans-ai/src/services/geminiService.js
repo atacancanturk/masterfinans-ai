@@ -1,48 +1,61 @@
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL =
+    import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
 
-export async function generateFinancialAdvice(userQuestion, financialContext) {
-  const response = await fetch(`${API_BASE_URL}/financial-advice`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      question: userQuestion,
-      financialContext,
-    }),
-  });
+async function parseJsonResponse(response) {
+    try {
+        return await response.json();
+    } catch (error) {
+        console.error("Response JSON parse error:", error);
+        return {};
+    }
+}
 
-  const result = await response.json();
+export async function generateFinancialAdvice(payload) {
+    const { question, selectedAgent, financialContext } = payload;
 
-  if (!response.ok) {
-    throw new Error(
-      result.error ||
-      "AI servisine şu anda ulaşılamıyor. Lütfen biraz sonra tekrar deneyin."
-    );
-  }
+    const response = await fetch(`${API_BASE_URL}/financial-advice`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            question,
+            selectedAgent,
+            financialContext,
+        }),
+    });
 
-  return result.data;
+    const result = await parseJsonResponse(response);
+
+    if (!response.ok) {
+        throw new Error(
+            result.error ||
+                "AI servisine şu anda ulaşılamıyor. Lütfen biraz sonra tekrar deneyin."
+        );
+    }
+
+    return result.data;
 }
 
 export async function generateMonthlyFinancialReport(financialContext) {
-  const response = await fetch(`${API_BASE_URL}/monthly-report`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      financialContext,
-    }),
-  });
+    const response = await fetch(`${API_BASE_URL}/monthly-report`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            financialContext,
+        }),
+    });
 
-  const result = await response.json();
+    const result = await parseJsonResponse(response);
 
-  if (!response.ok) {
-    throw new Error(
-      result.error ||
-      "AI servisine şu anda ulaşılamıyor. Lütfen biraz sonra tekrar deneyin."
-    );
-  }
+    if (!response.ok) {
+        throw new Error(
+            result.error ||
+                "Aylık rapor şu anda oluşturulamadı. Lütfen biraz sonra tekrar deneyin."
+        );
+    }
 
-  return result.report;
+    return result.report;
 }

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { buildFinancialAIContext } from "../utils/aiContextBuilder";
 import { generateFinancialAdvice } from "../services/geminiService";
+import AgentDecisionCard from "./ai-analyst/AgentDecisionCard";
+import WeeklyMissionsCard from "./ai-analyst/WeeklyMissionsCard";
 
 const exampleQuestions = [
     "Bu ay finansal durumum nasıl?",
@@ -35,42 +37,64 @@ function translateRiskLevel(riskLevel) {
     return levels[riskLevel] || "Belirsiz Risk";
 }
 
+function detectAgent(userQuestion) {
+    const lowerQuestion = userQuestion.toLocaleLowerCase("tr-TR");
+
+    if (
+        lowerQuestion.includes("hedef") ||
+        lowerQuestion.includes("biriktir") ||
+        lowerQuestion.includes("birikim") ||
+        lowerQuestion.includes("ulaşabilir") ||
+        lowerQuestion.includes("acil durum fonu")
+    ) {
+        return "Birikim Hedefi Ajanı";
+    }
+
+    if (
+        lowerQuestion.includes("borç") ||
+        lowerQuestion.includes("kredi") ||
+        lowerQuestion.includes("kart") ||
+        lowerQuestion.includes("taksit")
+    ) {
+        return "Borç Danışmanı Ajanı";
+    }
+
+    if (
+        lowerQuestion.includes("harcama") ||
+        lowerQuestion.includes("azalt") ||
+        lowerQuestion.includes("gider") ||
+        lowerQuestion.includes("market") ||
+        lowerQuestion.includes("kategori")
+    ) {
+        return "Harcama İçgörüsü Ajanı";
+    }
+
+    if (
+        lowerQuestion.includes("rapor") ||
+        lowerQuestion.includes("aylık") ||
+        lowerQuestion.includes("özet")
+    ) {
+        return "Aylık Rapor Ajanı";
+    }
+
+    if (
+        lowerQuestion.includes("alışkanlık") ||
+        lowerQuestion.includes("görev") ||
+        lowerQuestion.includes("haftalık") ||
+        lowerQuestion.includes("plan")
+    ) {
+        return "Davranışsal Finans Koçu";
+    }
+
+    return "Bütçe Analiz Ajanı";
+}
+
 function AiAssistantPanel({ financialData }) {
     const [question, setQuestion] = useState(exampleQuestions[0]);
     const [answer, setAnswer] = useState(null);
     const [selectedAgent, setSelectedAgent] = useState("Bütçe Analiz Ajanı");
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState("");
-
-    function detectAgent(userQuestion) {
-        const lowerQuestion = userQuestion.toLowerCase();
-
-        if (
-            lowerQuestion.includes("hedef") ||
-            lowerQuestion.includes("biriktir") ||
-            lowerQuestion.includes("ulaşabilir")
-        ) {
-            return "Birikim Hedefi Ajanı";
-        }
-
-        if (
-            lowerQuestion.includes("borç") ||
-            lowerQuestion.includes("kredi") ||
-            lowerQuestion.includes("kart")
-        ) {
-            return "Borç Danışmanı Ajanı";
-        }
-
-        if (
-            lowerQuestion.includes("harcama") ||
-            lowerQuestion.includes("azalt") ||
-            lowerQuestion.includes("gider")
-        ) {
-            return "Harcama İçgörüsü Ajanı";
-        }
-
-        return "Bütçe Analiz Ajanı";
-    }
 
     async function handleAskAI(event) {
         event.preventDefault();
@@ -89,17 +113,20 @@ function AiAssistantPanel({ financialData }) {
             setSelectedAgent(agentName);
 
             const financialContext = buildFinancialAIContext(financialData);
-            const aiAnswer = await generateFinancialAdvice(question, {
+
+            const aiAnswer = await generateFinancialAdvice({
+                question,
                 selectedAgent: agentName,
-                ...financialContext,
+                financialContext,
             });
 
             setAnswer(aiAnswer);
         } catch (error) {
             console.error("Gemini error:", error);
+
             setError(
                 error.message ||
-                    "AI cevabı üretilemedi. Lütfen Gemini API anahtarınızı kontrol edip tekrar deneyin."
+                    "AI cevabı şu anda üretilemedi. Lütfen backend servisinin çalıştığından emin olup tekrar deneyin."
             );
         } finally {
             setIsLoading(false);
@@ -107,7 +134,11 @@ function AiAssistantPanel({ financialData }) {
     }
 
     function handleExampleClick(exampleQuestion) {
+        const agentName = detectAgent(exampleQuestion);
+
         setQuestion(exampleQuestion);
+        setSelectedAgent(agentName);
+        setError("");
     }
 
     return (
@@ -140,7 +171,11 @@ function AiAssistantPanel({ financialData }) {
                         key={exampleQuestion}
                         type="button"
                         onClick={() => handleExampleClick(exampleQuestion)}
-                        className="rounded-full border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 transition hover:border-finwise-blue hover:text-finwise-blue"
+                        className={`rounded-full border px-4 py-2 text-xs font-medium transition ${
+                            question === exampleQuestion
+                                ? "border-finwise-green bg-finwise-green/10 text-finwise-green"
+                                : "border-slate-700 text-slate-300 hover:border-finwise-blue hover:text-finwise-blue"
+                        }`}
                     >
                         {exampleQuestion}
                     </button>
@@ -150,7 +185,11 @@ function AiAssistantPanel({ financialData }) {
             <form onSubmit={handleAskAI} className="space-y-4">
                 <textarea
                     value={question}
-                    onChange={(event) => setQuestion(event.target.value)}
+                    onChange={(event) => {
+                        const nextQuestion = event.target.value;
+                        setQuestion(nextQuestion);
+                        setSelectedAgent(detectAgent(nextQuestion));
+                    }}
                     rows="4"
                     className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm leading-6 text-white outline-none transition placeholder:text-slate-500 focus:border-finwise-blue"
                     placeholder="Finansal durumunuz hakkında CepFinans AI’ye soru sorun..."
@@ -161,9 +200,22 @@ function AiAssistantPanel({ financialData }) {
                     disabled={isLoading}
                     className="rounded-xl bg-finwise-green px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-green-500/20 transition hover:bg-green-400 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                    {isLoading ? "Analiz ediliyor..." : "CepFinans AI’ye Sor"}
+                    {isLoading ? "Yanıt hazırlanıyor..." : "CepFinans AI’ye Sor"}
                 </button>
             </form>
+
+            {!answer && !error && !isLoading && (
+                <div className="mt-5 rounded-2xl border border-slate-800 bg-slate-950/50 p-4">
+                    <p className="text-sm font-semibold text-finwise-blue">
+                        Başlamak için bir soru seçin
+                    </p>
+
+                    <p className="mt-2 text-sm leading-6 text-slate-400">
+                        CepFinans AI, seçilen soruya göre ilgili finans ajanını belirler
+                        ve mevcut finansal context üzerinden yapılandırılmış cevap üretir.
+                    </p>
+                </div>
+            )}
 
             {error && (
                 <div className="mt-5 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm leading-6 text-red-300">
@@ -179,6 +231,8 @@ function AiAssistantPanel({ financialData }) {
 function StructuredAIAnswer({ answer }) {
     return (
         <div className="mt-6 space-y-5">
+            <AgentDecisionCard agentDecision={answer.agentDecision} />
+
             <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
                 <div className="flex flex-col justify-between gap-3 md:flex-row md:items-start">
                     <div>
@@ -206,12 +260,14 @@ function StructuredAIAnswer({ answer }) {
                     title="Önemli Bulgular"
                     items={answer.findings}
                     accent="blue"
+                    emptyText="Önemli bulgu bulunamadı."
                 />
 
                 <AIListCard
                     title="Uygulanabilir Öneriler"
                     items={answer.recommendations}
                     accent="green"
+                    emptyText="Öneri bulunamadı."
                 />
             </div>
 
@@ -220,6 +276,7 @@ function StructuredAIAnswer({ answer }) {
                     title="Bu Hafta Yapılacaklar"
                     items={answer.weeklyActionPlan}
                     accent="yellow"
+                    emptyText="Haftalık aksiyon bulunamadı."
                 />
 
                 <div className="rounded-2xl border border-red-500/20 bg-red-500/5 p-5">
@@ -228,15 +285,18 @@ function StructuredAIAnswer({ answer }) {
                     </p>
 
                     <p className="mt-3 text-sm leading-7 text-slate-300">
-                        {answer.warning}
+                        {answer.warning ||
+                            "Bu çıktı bilgilendirme amaçlıdır ve yatırım tavsiyesi değildir."}
                     </p>
                 </div>
             </div>
+
+            <WeeklyMissionsCard missions={answer.weeklyMissions || []} />
         </div>
     );
 }
 
-function AIListCard({ title, items = [], accent }) {
+function AIListCard({ title, items = [], accent, emptyText }) {
     const accentClasses = {
         blue: "text-finwise-blue",
         green: "text-finwise-green",
@@ -249,16 +309,22 @@ function AIListCard({ title, items = [], accent }) {
                 {title}
             </p>
 
-            <ul className="mt-4 space-y-3">
-                {items.map((item, index) => (
-                    <li
-                        key={`${title}-${index}`}
-                        className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-3 text-sm leading-6 text-slate-300"
-                    >
-                        {item}
-                    </li>
-                ))}
-            </ul>
+            {items.length > 0 ? (
+                <ul className="mt-4 space-y-3">
+                    {items.map((item, index) => (
+                        <li
+                            key={`${title}-${index}`}
+                            className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-3 text-sm leading-6 text-slate-300"
+                        >
+                            {item}
+                        </li>
+                    ))}
+                </ul>
+            ) : (
+                <p className="mt-4 rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-3 text-sm leading-6 text-slate-400">
+                    {emptyText || "Veri bulunamadı."}
+                </p>
+            )}
         </div>
     );
 }
