@@ -65,11 +65,7 @@ function AiAnalystPage() {
                         </h3>
 
                         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">
-                            AI Finans Koçu tarafından önerilen görevler burada kalıcı
-                            olarak takip edilir. Görevler localStorage üzerinde
-                            saklanır. İleride kullanıcı girişi ve profil sistemi
-                            eklendiğinde bu alan her kullanıcının kişisel finansal
-                            alışkanlık paneli olarak kullanılabilir.
+                            AI Finans Koçu’nun önerdiği haftalık görevleri burada takip edebilirsin. Görevler tarayıcıda saklanır ve tamamlandıkça puan kazanırsın.
                         </p>
                     </div>
 

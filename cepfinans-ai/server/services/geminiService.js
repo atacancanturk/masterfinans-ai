@@ -25,14 +25,17 @@ function sleep(ms) {
 }
 
 function withTimeout(promise, timeoutMs = AI_TIMEOUT_MS) {
-  return Promise.race([
-    promise,
-    new Promise((_, reject) => {
-      setTimeout(() => {
-        reject(new Error(`AI request timed out after ${timeoutMs}ms`));
-      }, timeoutMs);
-    }),
-  ]);
+  let timeoutId;
+
+  const timeoutPromise = new Promise((_, reject) => {
+    timeoutId = setTimeout(() => {
+      reject(new Error(`AI request timed out after ${timeoutMs}ms`));
+    }, timeoutMs);
+  });
+
+  return Promise.race([promise, timeoutPromise]).finally(() => {
+    clearTimeout(timeoutId);
+  });
 }
 
 function isRetryableAIError(error) {
@@ -91,10 +94,19 @@ function getGeminiResponseText(response) {
 }
 
 function cleanJsonResponse(responseText = "") {
-  return String(responseText)
+  const text = String(responseText)
     .replace(/```json/g, "")
     .replace(/```/g, "")
     .trim();
+
+  const firstCurlyIndex = text.indexOf("{");
+  const lastCurlyIndex = text.lastIndexOf("}");
+
+  if (firstCurlyIndex !== -1 && lastCurlyIndex !== -1) {
+    return text.slice(firstCurlyIndex, lastCurlyIndex + 1);
+  }
+
+  return text;
 }
 
 export async function generateFinancialAdvice(
@@ -231,5 +243,5 @@ En fazla 2 cümle yaz. Genel durumu özetle. Yatırım tavsiyesi olmadığını 
     throw new Error("AI monthly report response is empty.");
   }
 
-  return responseText;
+  return responseText.trim();
 }
