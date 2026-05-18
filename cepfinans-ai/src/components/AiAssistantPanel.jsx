@@ -150,12 +150,12 @@ function AiAssistantPanel({ financialData }) {
                     </p>
 
                     <h3 className="mt-2 text-2xl font-bold text-white">
-                        CepFinans AI’ye Sor
+                        MasterFinans AI’ye Sor
                     </h3>
 
                     <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">
                         Bütçeniz, birikim hedefiniz, borç yükünüz veya harcama
-                        davranışınız hakkında soru sorabilirsiniz. CepFinans AI cevap
+                        davranışınız hakkında soru sorabilirsiniz. MasterFinans AI cevap
                         üretmeden önce hesaplanmış finansal metriklerinizi kullanır.
                     </p>
                 </div>
@@ -192,7 +192,7 @@ function AiAssistantPanel({ financialData }) {
                     }}
                     rows="4"
                     className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm leading-6 text-white outline-none transition placeholder:text-slate-500 focus:border-finwise-blue"
-                    placeholder="Finansal durumunuz hakkında CepFinans AI’ye soru sorun..."
+                    placeholder="Finansal durumunuz hakkında MasterFinans AI’ye soru sorun..."
                 />
 
                 <button
@@ -200,7 +200,7 @@ function AiAssistantPanel({ financialData }) {
                     disabled={isLoading}
                     className="rounded-xl bg-finwise-green px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-green-500/20 transition hover:bg-green-400 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                    {isLoading ? "Yanıt hazırlanıyor..." : "CepFinans AI’ye Sor"}
+                    {isLoading ? "Yanıt hazırlanıyor..." : "MasterFinans AI’ye Sor"}
                 </button>
             </form>
 
@@ -211,7 +211,7 @@ function AiAssistantPanel({ financialData }) {
                     </p>
 
                     <p className="mt-2 text-sm leading-6 text-slate-400">
-                        CepFinans AI, seçilen soruya göre ilgili finans ajanını belirler
+                        MasterFinans AI, seçilen soruya göre ilgili finans ajanını belirler
                         ve mevcut finansal context üzerinden yapılandırılmış cevap üretir.
                     </p>
                 </div>

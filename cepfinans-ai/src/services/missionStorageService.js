@@ -1,4 +1,4 @@
-const MISSION_STORAGE_KEY = "cepfinans-ai-weekly-missions";
+const MISSION_STORAGE_KEY = "masterfinans-ai-weekly-missions";
 
 export function saveMissions(missions) {
     try {

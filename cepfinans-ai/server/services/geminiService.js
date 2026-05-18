@@ -160,7 +160,7 @@ export async function generateMonthlyFinancialReport(financialContext) {
   const ai = getGeminiClient();
 
   const prompt = `
-Sen CepFinans AI adlı sorumlu bir kişisel finans rapor asistanısın.
+Sen MasterFinans AI adlı sorumlu bir kişisel finans rapor asistanısın.
 
 Görevin:
 Kullanıcının finansal context verisini kullanarak kısa, net, profesyonel ve sade bir aylık finans raporu oluşturmak.

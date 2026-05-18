@@ -77,7 +77,7 @@ function DebtAssistantCard({ financialData }) {
                     </h3>
 
                     <p className="mt-2 text-sm leading-6 text-slate-400">
-                        CepFinans AI borç ödemelerinizi gelirinize göre analiz eder
+                        MasterFinans AI borç ödemelerinizi gelirinize göre analiz eder
                         ve borç risk seviyenizi gösterir.
                     </p>
                 </div>

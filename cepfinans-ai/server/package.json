@@ -1,7 +1,7 @@
 {
-  "name": "cepfinans-ai-server",
+  "name": "masterfinans-ai-server",
   "version": "1.0.0",
-  "description": "Backend proxy server for CepFinans AI Gemini requests",
+  "description": "Backend proxy server for MasterFinans AI Gemini requests",
   "type": "module",
   "main": "index.js",
   "scripts": {

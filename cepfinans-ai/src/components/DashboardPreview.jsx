@@ -94,7 +94,7 @@ function DashboardPreview({ financialData }) {
                     Finansal sağlık skorunuz {financialHealthScore}/100 (
                     {translateScoreLabel(scoreLabel)}). Mevcut birikim oranınız{" "}
                     {formatPercentage(savingRate)} ve borç ödeme oranınız{" "}
-                    {formatPercentage(debtRatio)}. CepFinans AI bu metrikleri
+                    {formatPercentage(debtRatio)}. MasterFinans AI bu metrikleri
                     kişiselleştirilmiş finansal öneriler üretmek için kullanır.
                 </p>
             </div>

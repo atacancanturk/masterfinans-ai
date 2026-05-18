@@ -1,4 +1,4 @@
-const STORAGE_KEY = "cepfinans-ai-financial-data";
+const STORAGE_KEY = "masterfinans-ai-financial-data";
 
 export function saveFinancialData(financialData) {
   try {

@@ -1,4 +1,4 @@
-const TRANSACTION_STORAGE_KEY = "cepfinans-ai-transactions";
+const TRANSACTION_STORAGE_KEY = "masterfinans-ai-transactions";
 
 export function saveTransactions(transactions) {
     try {

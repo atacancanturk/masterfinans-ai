@@ -139,7 +139,7 @@ function MonthlyReportPanel({ financialData }) {
                     </h3>
 
                     <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">
-                        CepFinans AI; gelir, gider, borç, birikim hedefi ve
+                        MasterFinans AI; gelir, gider, borç, birikim hedefi ve
                         finansal sağlık skorunuzu kullanarak sade ve profesyonel bir
                         aylık rapor oluşturur.
                     </p>

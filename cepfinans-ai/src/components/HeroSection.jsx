@@ -10,7 +10,7 @@ function HeroSection() {
       </h2>
 
       <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-        CepFinans AI gelir, gider, borç ve birikim hedeflerini analiz ederek
+        MasterFinans AI gelir, gider, borç ve birikim hedeflerini analiz ederek
         finansal sağlık skorunu hesaplar, riskli harcama alanlarını tespit eder
         ve Gemini destekli ajanlarla kişiselleştirilmiş öneriler üretir.
       </p>

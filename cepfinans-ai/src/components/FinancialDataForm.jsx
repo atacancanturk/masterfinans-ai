@@ -215,7 +215,7 @@ function FinancialDataForm() {
 
           <p className="mt-2 text-sm leading-6 text-slate-400">
             Gelir, gider, borç ve birikim hedefi bilgilerini gir.
-            CepFinans AI bu değerlere göre dashboard'u anında günceller.
+            MasterFinans AI bu değerlere göre dashboard'u anında günceller.
           </p>
         </div>
 

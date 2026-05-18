@@ -68,7 +68,7 @@ function Dashboard() {
                         </h3>
 
                         <p className="mt-4 text-sm leading-7 text-slate-300">
-                            CepFinans AI önce birikim oranı, borç ödeme oranı ve
+                            MasterFinans AI önce birikim oranı, borç ödeme oranı ve
                             temel gider oranı gibi güvenilir finansal metrikleri
                             hesaplar. Bu yapılandırılmış sonuçlar, daha doğru ve
                             kişiselleştirilmiş finansal öneriler üretmek için Gemini

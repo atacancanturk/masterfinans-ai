@@ -52,16 +52,18 @@ app.use(generalLimiter);
 
 app.get("/", (req, res) => {
   res.json({
-    message: "CepFinans AI backend is running.",
+    message: "MasterFinans AI backend is running.",
   });
 });
 
 app.get("/health", (req, res) => {
   res.json({
     status: "ok",
-    service: "CepFinans AI Backend",
-    timestamp: new Date().toISOString(),
+    service: "MasterFinans AI Backend",
+    version: "1.0.0",
+    environment: process.env.NODE_ENV || "development",
     uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
   });
 });
 
@@ -82,6 +84,6 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`CepFinans AI backend running on http://localhost:${PORT}`);
+  console.log(`MasterFinans AI backend running on http://localhost:${PORT}`);
   console.log(`Allowed origins: ${allowedOrigins.join(", ")}`);
 });

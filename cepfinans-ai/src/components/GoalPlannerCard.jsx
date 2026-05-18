@@ -64,7 +64,7 @@ function GoalPlannerCard({ financialData }) {
                     </h3>
 
                     <p className="mt-2 text-sm leading-6 text-slate-400">
-                        CepFinans AI mevcut aylık bütçenize göre birikim hedefinizin
+                        MasterFinans AI mevcut aylık bütçenize göre birikim hedefinizin
                         ne kadar gerçekçi olduğunu değerlendirir.
                     </p>
                 </div>

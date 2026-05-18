@@ -102,7 +102,7 @@ export function convertTransactionsToCsv(transactions = []) {
 
 export function downloadCsvFile(
     csvContent,
-    filename = "cepfinans-transactions.csv"
+    filename = "masterfinans-ai-transactions.csv"
 ) {
     const bom = "\uFEFF";
 
@@ -126,7 +126,7 @@ export function exportTransactionsToCsv(transactions = []) {
     const csvContent = convertTransactionsToCsv(transactions);
 
     const today = new Date().toISOString().slice(0, 10);
-    const filename = `cepfinans-ai-islem-kayitlari-${today}.csv`;
+    const filename = `masterfinans-ai-islem-kayitlari-${today}.csv`;
 
     downloadCsvFile(csvContent, filename);
 }

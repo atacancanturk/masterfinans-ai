@@ -11,7 +11,7 @@ function DashboardHeader() {
         </h2>
 
         <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">
-          CepFinans AI gelir, gider, borç ödemeleri, birikim kapasitesi ve
+          MasterFinans AI gelir, gider, borç ödemeleri, birikim kapasitesi ve
           finansal sağlık skorunu tek bir panelde özetler.
         </p>
       </div>

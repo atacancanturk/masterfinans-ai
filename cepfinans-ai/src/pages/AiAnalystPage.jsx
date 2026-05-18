@@ -24,7 +24,7 @@ function AiAnalystPage() {
                 </h2>
 
                 <p className="mt-4 max-w-4xl text-sm leading-7 text-slate-400">
-                    CepFinans AI; finansal sağlık skoru, borç oranı, birikim
+                    MasterFinans AI; finansal sağlık skoru, borç oranı, birikim
                     hedefi, harcama dağılımı ve riskli kategorileri analiz ederek
                     ilgili finans ajanını seçer. Böylece verilen cevaplar genel
                     tavsiye değil, mevcut finansal durumuna göre özelleştirilmiş

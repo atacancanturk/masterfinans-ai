@@ -21,7 +21,7 @@ function RiskyCategoriesPanel({ financialData }) {
             {riskyCategories.length === 0 ? (
                 <p className="mt-4 text-sm leading-6 text-slate-400">
                     Mevcut kurallara göre riskli isteğe bağlı harcama kategorisi
-                    tespit edilmedi. CepFinans AI eğlence, alışveriş ve diğer esnek
+                    tespit edilmedi. MasterFinans AI eğlence, alışveriş ve diğer esnek
                     giderleri izlemeye devam eder.
                 </p>
             ) : (
