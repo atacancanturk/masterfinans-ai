@@ -39,7 +39,11 @@ function createFallbackAIResponse(rawText) {
   };
 }
 
-export async function generateFinancialAdvice(userQuestion, financialContext) {
+export async function generateFinancialAdvice(
+  userQuestion,
+  financialContext,
+  selectedAgent
+) {
   const ai = getGeminiClient();
 
   const prompt = `
