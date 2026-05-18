@@ -7,7 +7,7 @@ import TransactionList from "../components/manage-data/TransactionList";
 import TransactionSummaryCards from "../components/manage-data/TransactionSummaryCards";
 import { useFinancialStore } from "../store/useFinancialStore";
 import { useTransactionStore } from "../store/useTransactionStore";
-
+import { exportTransactionsToCsv } from "../utils/csvExport";
 function ManageDataPage() {
     const financialData = useFinancialStore((state) => state.financialData);
     const transactions = useTransactionStore((state) => state.transactions);
@@ -52,6 +52,10 @@ function ManageDataPage() {
         addTransaction(transaction);
     }
 
+    function handleExportTransactions() {
+        exportTransactionsToCsv(transactions);
+    }
+
     return (
         <section className="space-y-8">
             <TransactionModal
@@ -90,10 +94,19 @@ function ManageDataPage() {
 
                     <button
                         type="button"
+                        onClick={handleExportTransactions}
+                        disabled={transactions.length === 0}
+                        className="w-fit rounded-xl border border-finwise-green/40 px-6 py-3 font-semibold text-finwise-green transition hover:bg-finwise-green/10 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        CSV İndir
+                    </button>
+
+                    <button
+                        type="button"
                         onClick={syncTransactionsToFinancialData}
                         className="w-fit rounded-xl border border-finwise-blue/40 px-6 py-3 font-semibold text-finwise-blue transition hover:bg-finwise-blue/10"
                     >
-                        Dashboard'u Senkronize Et
+                        Dashboard’u Senkronize Et
                     </button>
 
                     <button
@@ -107,6 +120,18 @@ function ManageDataPage() {
             </div>
 
             <TransactionSummaryCards transactions={transactions} />
+
+            <div className="rounded-3xl border border-finwise-green/20 bg-finwise-green/5 p-5">
+                <p className="text-sm font-semibold text-finwise-green">
+                    Veri Dışa Aktarma
+                </p>
+
+                <p className="mt-2 text-sm leading-6 text-slate-400">
+                    Transaction kayıtlarını CSV formatında indirerek Excel veya Google Sheets
+                    üzerinde inceleyebilirsin. Bu özellik kullanıcı verisinin taşınabilirliği
+                    için hazırlanmıştır.
+                </p>
+            </div>
 
             <TransactionList
                 transactions={transactions}
