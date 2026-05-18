@@ -1,6 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
 const GEMINI_MODEL = "gemini-2.5-flash";
+const AI_TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS || 25000);
 
 function getGeminiClient() {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -14,6 +15,60 @@ function getGeminiClient() {
   });
 }
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function withTimeout(promise, timeoutMs = AI_TIMEOUT_MS) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      setTimeout(() => {
+        reject(new Error(`AI request timed out after ${timeoutMs}ms`));
+      }, timeoutMs);
+    }),
+  ]);
+}
+
+function isRetryableAIError(error) {
+  const message = String(error?.message || "");
+
+  return (
+    message.includes("503") ||
+    message.includes("UNAVAILABLE") ||
+    message.includes("high demand") ||
+    message.includes("temporarily unavailable") ||
+    message.includes("AI request timed out")
+  );
+}
+
+async function generateContentWithRetry(ai, requestConfig, options = {}) {
+  const maxRetries = options.maxRetries ?? 2;
+  const retryDelayMs = options.retryDelayMs ?? 1500;
+
+  let lastError;
+
+  for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+    try {
+      return await withTimeout(ai.models.generateContent(requestConfig));
+    } catch (error) {
+      lastError = error;
+
+      if (!isRetryableAIError(error) || attempt === maxRetries) {
+        throw error;
+      }
+
+      console.log(
+        `AI request failed. Retrying ${attempt + 1}/${maxRetries} in ${retryDelayMs}ms...`
+      );
+
+      await sleep(retryDelayMs);
+    }
+  }
+
+  throw lastError;
+}
+
 function cleanJsonResponse(responseText) {
   return responseText
     .replace(/```json/g, "")
@@ -24,15 +79,20 @@ function cleanJsonResponse(responseText) {
 function createFallbackAIResponse(rawText) {
   return {
     summary:
-      "AI cevabı yapılandırılmış formatta alınamadı, ancak aşağıdaki metin Gemini tarafından üretildi.",
+      "AI cevabı yapılandırılmış formatta alınamadı, ancak sistem güvenli bir yedek cevap oluşturdu.",
     riskLevel: "medium",
-    findings: [rawText],
+    findings: [
+      rawText ||
+        "AI cevabı beklenen formatta alınamadı. Finansal metrikler dashboard üzerinden incelenebilir.",
+    ],
     recommendations: [
-      "Finansal sağlık skorunuzu, borç ödeme oranınızı ve birikim hedefinizi birlikte değerlendirin.",
+      "Gelir, gider, borç ödeme oranı ve birikim hedefinizi birlikte değerlendirin.",
+      "Bu ayki en yüksek harcama kategorinizi kontrol edin.",
+      "Büyük harcama kararlarından önce finansal simülatörü kullanın.",
     ],
     weeklyActionPlan: [
-      "Bu hafta gider kategorilerinizi gözden geçirin.",
-      "Esnek harcamalarınızı azaltabileceğiniz bir alan belirleyin.",
+      "Bu hafta harcama kategorilerinizi gözden geçirin.",
+      "Esnek harcamalarınızdan azaltılabilecek bir alan belirleyin.",
     ],
     warning:
       "Bu çıktı bilgilendirme amaçlıdır ve yatırım tavsiyesi değildir.",
@@ -45,9 +105,13 @@ export async function generateFinancialAdvice(
   selectedAgent
 ) {
   const ai = getGeminiClient();
+  const activeAgent = selectedAgent || "Bütçe Analiz Ajanı";
 
   const prompt = `
 Sen CepFinans AI adlı sorumlu bir kişisel finans asistanısın.
+
+Aktif Ajan:
+${activeAgent}
 
 Görevin:
 - Kullanıcının finansal metriklerini analiz etmek.
@@ -56,6 +120,13 @@ Görevin:
 - Yatırım, hisse, kripto veya kesin getiri tavsiyesi vermemek.
 - Kullanıcıyı yargılamadan, sade ve uygulanabilir öneriler sunmak.
 - Türkçe cevap vermek.
+
+Ajan odakları:
+- Bütçe Analiz Ajanı: gelir, gider, kalan para, tasarruf oranı.
+- Borç Danışmanı Ajanı: borç ödeme oranı, aylık borç baskısı, risk seviyesi.
+- Birikim Hedefi Ajanı: hedef tutar, mevcut birikim, kalan hedef, gereken aylık birikim.
+- Harcama İçgörüsü Ajanı: riskli kategoriler, esnek giderler, kategori limitleri.
+- Davranışsal Finans Koçu: küçük, uygulanabilir haftalık görevler.
 
 ÇOK ÖNEMLİ:
 Sadece geçerli JSON döndür.
@@ -91,10 +162,17 @@ Cevabı kesinlikle şu JSON formatında döndür:
 }
 `;
 
-  const response = await ai.models.generateContent({
-    model: GEMINI_MODEL,
-    contents: prompt,
-  });
+  const response = await generateContentWithRetry(
+    ai,
+    {
+      model: GEMINI_MODEL,
+      contents: prompt,
+    },
+    {
+      maxRetries: 1,
+      retryDelayMs: 1200,
+    }
+  );
 
   const responseText = response.text;
   const cleanedText = cleanJsonResponse(responseText);
@@ -102,7 +180,7 @@ Cevabı kesinlikle şu JSON formatında döndür:
   try {
     return JSON.parse(cleanedText);
   } catch (error) {
-    console.error("AI JSON parse error:", error);
+    console.error("AI JSON parse error:", error.message);
     return createFallbackAIResponse(responseText);
   }
 }
@@ -161,10 +239,17 @@ Tam olarak 3 madde yaz. Her madde uygulanabilir ve sade olsun.
 En fazla 2 cümle yaz. Genel durumu özetle. Yatırım tavsiyesi olmadığını kısa şekilde belirt.
 `;
 
-  const response = await ai.models.generateContent({
-    model: GEMINI_MODEL,
-    contents: prompt,
-  });
+  const response = await generateContentWithRetry(
+    ai,
+    {
+      model: GEMINI_MODEL,
+      contents: prompt,
+    },
+    {
+      maxRetries: 2,
+      retryDelayMs: 1500,
+    }
+  );
 
   return response.text;
 }

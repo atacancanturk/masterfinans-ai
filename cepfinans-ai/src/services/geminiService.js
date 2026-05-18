@@ -16,7 +16,8 @@ export async function generateFinancialAdvice(userQuestion, financialContext) {
 
   if (!response.ok) {
     throw new Error(
-      result.details || result.error || "AI service request failed."
+      result.error ||
+      "AI servisine şu anda ulaşılamıyor. Lütfen biraz sonra tekrar deneyin."
     );
   }
 
@@ -38,7 +39,8 @@ export async function generateMonthlyFinancialReport(financialContext) {
 
   if (!response.ok) {
     throw new Error(
-      result.details || result.error || "Monthly report request failed."
+      result.error ||
+      "AI servisine şu anda ulaşılamıyor. Lütfen biraz sonra tekrar deneyin."
     );
   }
 

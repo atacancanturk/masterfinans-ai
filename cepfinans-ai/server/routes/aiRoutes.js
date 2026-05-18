@@ -8,6 +8,7 @@ import {
   validateFinancialAdviceRequest,
   validateMonthlyReportRequest,
 } from "../middleware/validateRequest.js";
+import { createAIErrorResponse } from "../utils/errorHelpers.js";
 
 const router = express.Router();
 
@@ -19,10 +20,16 @@ router.post(
     try {
       const { question, selectedAgent, financialContext } = req.validatedBody;
 
+      const aiStartTime = Date.now();
+
       const advice = await generateFinancialAdvice(
         question,
         financialContext,
         selectedAgent
+      );
+
+      console.log(
+        `AI financial advice generated in ${Date.now() - aiStartTime}ms`
       );
 
       return res.json({
@@ -31,13 +38,12 @@ router.post(
     } catch (error) {
       console.error("Financial advice error:", error.message);
 
-      return res.status(500).json({
-        error: "Finansal öneri şu anda üretilemedi.",
-        details:
-          process.env.NODE_ENV === "production"
-            ? undefined
-            : error.message,
-      });
+      const errorResponse = createAIErrorResponse(
+        error,
+        "Finansal öneri şu anda üretilemedi."
+      );
+
+      return res.status(errorResponse.statusCode).json(errorResponse.body);
     }
   }
 );
@@ -50,7 +56,13 @@ router.post(
     try {
       const { financialContext } = req.validatedBody;
 
+      const aiStartTime = Date.now();
+
       const report = await generateMonthlyFinancialReport(financialContext);
+
+      console.log(
+        `AI monthly report generated in ${Date.now() - aiStartTime}ms`
+      );
 
       return res.json({
         report,
@@ -58,13 +70,12 @@ router.post(
     } catch (error) {
       console.error("Monthly report error:", error.message);
 
-      return res.status(500).json({
-        error: "Aylık rapor şu anda üretilemedi.",
-        details:
-          process.env.NODE_ENV === "production"
-            ? undefined
-            : error.message,
-      });
+      const errorResponse = createAIErrorResponse(
+        error,
+        "Aylık rapor şu anda üretilemedi."
+      );
+
+      return res.status(errorResponse.statusCode).json(errorResponse.body);
     }
   }
 );

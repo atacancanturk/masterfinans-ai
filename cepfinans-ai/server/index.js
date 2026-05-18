@@ -35,6 +35,19 @@ app.use(
 );
 
 app.use(express.json({ limit: "1mb" }));
+app.use((req, res, next) => {
+  const startTime = Date.now();
+
+  res.on("finish", () => {
+    const durationMs = Date.now() - startTime;
+
+    console.log(
+      `${req.method} ${req.originalUrl} ${res.statusCode} - ${durationMs}ms`
+    );
+  });
+
+  next();
+});
 app.use(generalLimiter);
 
 app.get("/", (req, res) => {
