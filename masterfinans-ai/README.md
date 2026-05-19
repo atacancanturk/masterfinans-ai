@@ -22,8 +22,8 @@ MasterFinans AI; gelir, gider, borç, işlem kayıtları ve birikim hedeflerini 
 
 | Alan | Bağlantı |
 |---|---|
-| 🌐 **Canlı Demo** | `BURAYA CANLI FRONTEND LINKI EKLENECEK` |
-| 🩺 **Backend Health Check** | `BURAYA BACKEND /health LINKI EKLENECEK` |
+| 🌐 **Canlı Demo** | `https://masterfinans-ai.vercel.app` |
+| 🩺 **Backend Health Check** | `https://masterfinans-ai-server.onrender.com/health` |
 | 🎬 **1 Dakikalık Demo Videosu** | `BURAYA DEMO VIDEO LINKI EKLENECEK` |
 | 💻 **GitHub Repository** | `https://github.com/atacancanturk/masterfinans-ai` |
 
