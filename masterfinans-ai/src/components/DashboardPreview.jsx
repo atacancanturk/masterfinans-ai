@@ -124,7 +124,7 @@ function DashboardPreview({ financialData }) {
                         </p>
 
                         <span className="rounded-full border border-finwise-blue/30 bg-finwise-blue/10 px-3 py-1 text-[11px] font-semibold text-finwise-blue">
-                            Context Ready
+                            İçerik Hazır
                         </span>
                     </div>
 
