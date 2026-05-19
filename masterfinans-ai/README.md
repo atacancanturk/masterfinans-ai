@@ -1,295 +1,329 @@
-# MasterFinans AI
+<div align="center">
 
-> Yapay zeka destekli kişisel finans analiz ve takip uygulaması
+# 💸 MasterFinans AI
 
-MasterFinans AI; kullanıcıların gelir, gider, borç, işlem kayıtları ve birikim hedeflerini analiz ederek finansal durumlarını daha anlaşılır hale getiren yapay zeka destekli bir kişisel finans asistanıdır.
+### Yapay Zeka Destekli Kişisel Finans Analiz ve Takip Uygulaması
 
-Uygulama, kullanıcının finansal verilerini önce kural tabanlı hesaplama motorundan geçirir; ardından finansal sağlık skoru, borç ödeme oranı, birikim hedefi durumu, riskli harcama kategorileri, transaction özetleri ve aylık finansal rapor gibi çıktılar üretir.
+MasterFinans AI; gelir, gider, borç, işlem kayıtları ve birikim hedeflerini analiz ederek kullanıcının finansal durumunu sade, görsel ve aksiyon alınabilir şekilde yorumlayan AI destekli bir kişisel finans asistanıdır.
 
-Yapay zeka tarafında Google Gemini API kullanılmıştır. Gemini API anahtarı frontend tarafında tutulmaz; istekler güvenli bir Express backend proxy üzerinden yönetilir.
+<br/>
+
+[![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black)](#)
+[![Vite](https://img.shields.io/badge/Vite-Build_Tool-646CFF?style=for-the-badge&logo=vite&logoColor=white)](#)
+[![Tailwind](https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)](#)
+[![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=node.js&logoColor=white)](#)
+[![Gemini](https://img.shields.io/badge/Gemini-AI_Assistant-8E75B2?style=for-the-badge&logo=google&logoColor=white)](#)
+
+</div>
 
 ---
 
-## Proje Linkleri
+## 🔗 Proje Linkleri
 
-| Bağlantı | Link |
+| Alan | Bağlantı |
 |---|---|
-| Canlı Demo | `BURAYA CANLI FRONTEND LINKI EKLENECEK` |
-| Backend Health Check | `BURAYA BACKEND /health LINKI EKLENECEK` |
-| Demo Videosu | `BURAYA 1 DAKIKALIK DEMO VIDEO LINKI EKLENECEK` |
-| GitHub Repository | `https://github.com/atacancanturk/masterfinans-ai` |
+| 🌐 **Canlı Demo** | `BURAYA CANLI FRONTEND LINKI EKLENECEK` |
+| 🩺 **Backend Health Check** | `BURAYA BACKEND /health LINKI EKLENECEK` |
+| 🎬 **1 Dakikalık Demo Videosu** | `BURAYA DEMO VIDEO LINKI EKLENECEK` |
+| 💻 **GitHub Repository** | `https://github.com/atacancanturk/masterfinans-ai` |
 
 ---
 
-## Kısa Tanıtım
+## 🧭 İçindekiler
 
-Birçok kullanıcı ay sonunda parasının nereye gittiğini, borç yükünün ne kadar sürdürülebilir olduğunu ve birikim hedeflerine ne kadar yakın olduğunu net şekilde takip edemez.
-
-MasterFinans AI bu problemi çözmek için geliştirilmiştir.
-
-Uygulama kullanıcının finansal verilerini analiz eder, finansal sağlık skorunu hesaplar, harcama kategorilerini görselleştirir, borç ve birikim durumunu yorumlar ve yapay zeka destekli kişisel öneriler üretir.
-
-Amaç, kullanıcının finansal durumunu karmaşık tablolar yerine sade, görsel ve aksiyon alınabilir bilgilerle sunmaktır.
-
----
-
-## Projenin Temel Değeri
-
-MasterFinans AI yalnızca bir gelir-gider takip uygulaması değildir.
-
-Uygulamanın temel farkı, kullanıcının finansal verisini üç katmanda değerlendirmesidir:
-
-1. **Veri Yönetimi**
-   - Gelir, gider, borç ve transaction kayıtları tutulur.
-   - Kullanıcı yeni işlem ekleyebilir, silebilir, filtreleyebilir ve verilerini güncelleyebilir.
-
-2. **Finansal Hesaplama Motoru**
-   - Finansal sağlık skoru hesaplanır.
-   - Borç ödeme oranı analiz edilir.
-   - Birikim hedefinin ulaşılabilirliği değerlendirilir.
-   - Harcama kategorilerindeki riskli alanlar belirlenir.
-
-3. **Yapay Zeka Destekli Karar Merkezi**
-   - Kullanıcının finansal bağlamı Gemini API’ye güvenli backend proxy üzerinden gönderilir.
-   - AI çıktıları yapılandırılmış kartlar halinde kullanıcıya sunulur.
-   - Soru tipine göre farklı finans ajanları devreye girer.
+- [🚀 Proje Özeti](#-proje-özeti)
+- [🎯 Çözülen Problem](#-çözülen-problem)
+- [✨ Öne Çıkan Özellikler](#-öne-çıkan-özellikler)
+- [🧠 Agentic AI Yapısı](#-agentic-ai-yapısı)
+- [🏗️ Teknik Mimari](#️-teknik-mimari)
+- [🛡️ Güvenli Gemini Backend Proxy](#️-güvenli-gemini-backend-proxy)
+- [📊 Finansal Sağlık Skoru](#-finansal-sağlık-skoru)
+- [🧪 Demo Akışı](#-demo-akışı)
+- [🏆 Yarışma Kriterleriyle Uyum](#-yarışma-kriterleriyle-uyum)
+- [⚙️ Kurulum ve Çalıştırma](#️-kurulum-ve-çalıştırma)
+- [🚀 Deployment Notları](#-deployment-notları)
+- [🧩 Bilinen Sınırlamalar](#-bilinen-sınırlamalar)
+- [🛣️ Gelecek Geliştirmeler](#️-gelecek-geliştirmeler)
 
 ---
 
-## Ana Özellikler
+## 🚀 Proje Özeti
 
-### Finansal Dashboard
+> **MasterFinans AI, kullanıcının finansal verilerini sadece listeleyen değil; yorumlayan, puanlayan, riskleri gösteren ve aksiyon öneren bir kişisel finans asistanıdır.**
 
-Dashboard ekranı, kullanıcının finansal durumunu hızlı ve görsel şekilde anlaması için tasarlanmıştır.
+Uygulama kullanıcının finansal verilerini önce kural tabanlı hesaplama motorundan geçirir. Ardından Google Gemini API destekli AI katmanı, bu hesaplanmış bağlamı yorumlayarak kullanıcıya anlaşılır finansal içgörüler üretir.
 
-Öne çıkan bileşenler:
+### Hızlı Bakış
 
-- Toplam gelir kartı
-- Toplam gider kartı
-- Aylık kalan para / birikim kartı
-- Gider-gelir oranı
+| Başlık | Açıklama |
+|---|---|
+| 🎯 **Amaç** | Kullanıcının gelir, gider, borç ve birikim durumunu daha anlaşılır hale getirmek |
+| 🧠 **AI Katmanı** | Gemini API destekli finansal analiz ve agentic soru-cevap yapısı |
+| 📊 **Analiz Motoru** | Finansal sağlık skoru, borç oranı, tasarruf oranı, hedef analizi |
+| 🧾 **Veri Yönetimi** | Transaction ekleme, silme, filtreleme ve localStorage persistence |
+| 🛡️ **Güvenlik Yaklaşımı** | Gemini API key frontend’de tutulmaz, backend proxy üzerinden yönetilir |
+| 🧪 **Demo Odağı** | Canlı dashboard, AI analyst, financial simulator, aylık rapor |
+
+---
+
+## 🎯 Çözülen Problem
+
+Birçok kullanıcı ay sonunda parasının nereye gittiğini, borç yükünün sürdürülebilir olup olmadığını ve birikim hedeflerine ne kadar yakın olduğunu net şekilde takip edemez.
+
+MasterFinans AI bu problemi şu şekilde çözer:
+
+| Kullanıcı Sorunu | MasterFinans AI Çözümü |
+|---|---|
+| “Param nereye gidiyor?” | Harcama kategorileri, grafikler ve transaction analizi |
+| “Borçlarım riskli mi?” | Borç ödeme oranı ve AI destekli borç yorumu |
+| “Birikim hedefime ulaşabilir miyim?” | Hedef tutar, mevcut birikim ve gereken aylık birikim analizi |
+| “Bu ay finansal durumum iyi mi?” | 0-100 arası finansal sağlık skoru |
+| “Ne yapmam gerekiyor?” | AI destekli haftalık aksiyon önerileri |
+| “Büyük harcama yaparsam ne olur?” | Financial Simulator ile senaryo analizi |
+
+---
+
+## ✨ Öne Çıkan Özellikler
+
+<table>
+<tr>
+<td width="50%">
+
+### 📊 Finansal Dashboard
+
+- Toplam gelir ve gider takibi
+- Aylık kalan para hesabı
 - Finansal sağlık skoru
-- Harcama dağılımı grafiği
-- En yüksek harcama kategorisi
-- Kategori limit takip alanı
-- Mini AI insight kartları
-- Borç durumu özeti
-- Birikim hedefi özeti
+- Gider-gelir oranı
+- Harcama dağılım grafikleri
+- Kategori bazlı bütçe görünümü
+- Borç ve birikim özeti
+
+</td>
+<td width="50%">
+
+### 🤖 AI Analyst
+
+- Gemini destekli finansal analiz
+- Yapılandırılmış AI cevap kartları
+- Aylık finansal rapor
+- Haftalık aksiyon önerileri
+- Riskli alan tespiti
+- Agentic soru-cevap sistemi
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 🧾 Budget & Data Management
+
+- Transaction ekleme
+- Transaction silme
+- Arama ve filtreleme
+- Gelir/gider veri yönetimi
+- LocalStorage veri kalıcılığı
+- Dashboard ile senkron veri akışı
+
+</td>
+<td width="50%">
+
+### 🧮 Financial Simulator
+
+- Büyük harcama senaryosu deneme
+- Skor değişimini görme
+- Kalan para etkisini hesaplama
+- Tasarruf oranı etkisini analiz etme
+- Karar öncesi finansal etki tahmini
+
+</td>
+</tr>
+</table>
 
 ---
 
-### Finansal Sağlık Skoru
+## 🧠 Agentic AI Yapısı
 
-Uygulama kullanıcının finansal durumunu 0 ile 100 arasında bir skorla değerlendirir.
+MasterFinans AI içinde tek bir genel chatbot yerine, kullanıcının sorusuna göre farklı finans ajanlarının devreye girdiği agentic bir yapı kullanılmıştır.
 
-Skor hesaplanırken şu metrikler dikkate alınır:
-
-- Aylık gelir
-- Aylık gider
-- Aylık kalan para
-- Tasarruf oranı
-- Borç ödeme oranı
-- Temel gider yükü
-- Birikim hedefi durumu
-
-| Skor Aralığı | Durum | Açıklama |
-|---:|---|---|
-| 80 - 100 | Sağlıklı | Kullanıcının bütçe dengesi güçlüdür. |
-| 60 - 79 | Dengeli | Genel durum yönetilebilir seviyededir. |
-| 40 - 59 | Riskli | Harcamalar veya borç yükü dikkat gerektirir. |
-| 0 - 39 | Kritik | Finansal baskı yüksektir, aksiyon alınması gerekir. |
-
-Bu skor yatırım tavsiyesi değildir. Kullanıcıya bütçe farkındalığı kazandırmak için hazırlanmış bir analiz çıktısıdır.
-
----
-
-### AI Analyst & Decision Center
-
-AI Analyst ekranı, uygulamanın yapay zeka destekli karar merkezi olarak çalışır.
-
-Bu bölümde kullanıcı:
-
-- Finansal durumuna göre AI analizi alabilir.
-- Gemini destekli asistan ile soru-cevap yapabilir.
-- Aylık finansal rapor oluşturabilir.
-- Büyük harcama senaryolarını simüle edebilir.
-- Riskli finansal alanları daha net görebilir.
-- Haftalık aksiyon önerileri alabilir.
-
-AI cevapları düz metin olarak değil, yapılandırılmış kartlar halinde gösterilir.
-
-Örnek AI çıktı alanları:
-
-- Genel özet
-- Risk seviyesi
-- Önemli bulgular
-- Uygulanabilir öneriler
-- Haftalık aksiyon planı
-- Haftalık görevler
-- Dikkat / uyarı notu
-- Seçilen finans ajanı bilgisi
-
----
-
-## Agentic AI Yapısı
-
-MasterFinans AI içinde tek bir genel chatbot mantığı yerine, kullanıcının sorusuna göre çalışan agentic bir yapı kullanılmıştır.
-
-Kullanıcının sorduğu soruya göre sistem uygun finans ajanını seçer ve cevabı bu ajanın odak alanına göre üretir.
+Bu yapı sayesinde AI cevabı daha odaklı, kontrollü ve finansal bağlama uygun hale gelir.
 
 ### Kullanılan Ajanlar
 
-| Ajan | Görevi |
-|---|---|
-| Bütçe Analiz Ajanı | Gelir, gider, kalan para, tasarruf oranı ve finansal sağlık skorunu değerlendirir. |
-| Borç Danışmanı Ajanı | Toplam borç, aylık borç ödemesi, borç ödeme oranı ve borç riskini analiz eder. |
-| Birikim Hedefi Ajanı | Kullanıcının birikim hedefinin ulaşılabilirliğini değerlendirir. |
-| Harcama İçgörüsü Ajanı | Riskli kategorileri, yüksek harcamaları ve azaltılabilir giderleri inceler. |
-| Aylık Rapor Ajanı | Kullanıcının aylık finansal durumunu rapor formatında özetler. |
-| Davranışsal Finans Koçu | Kullanıcıya haftalık küçük görevler ve alışkanlık geliştirme önerileri verir. |
+| Ajan | Odak Alanı | Örnek Soru |
+|---|---|---|
+| 💰 **Bütçe Analiz Ajanı** | Gelir, gider, kalan para, tasarruf oranı | “Bu ay finansal durumum nasıl?” |
+| 💳 **Borç Danışmanı Ajanı** | Toplam borç, ödeme oranı, borç riski | “Kredi kartı borcum bütçemi zorlar mı?” |
+| 🎯 **Birikim Hedefi Ajanı** | Hedef tutar, mevcut birikim, aylık ihtiyaç | “Birikim hedefime ulaşabilir miyim?” |
+| 🧾 **Harcama İçgörüsü Ajanı** | Riskli kategoriler, yüksek giderler | “En çok nerede fazla harcıyorum?” |
+| 📄 **Aylık Rapor Ajanı** | Aylık finansal özet ve raporlama | “Bu ay için rapor oluştur.” |
+| 🧘 **Davranışsal Finans Koçu** | Alışkanlıklar ve haftalık görevler | “Gelecek hafta ne yapmalıyım?” |
 
 ### Örnek Agent Routing
 
-Kullanıcı şu soruyu sorarsa:
-
 ```text
-Bu ay kredi kartı borcum beni zorlar mı?
+Kullanıcı sorusu:
+“Bu ay kredi kartı borcum beni zorlar mı?”
+
+Sistem yorumu:
+Soru borç, kredi ve ödeme riski bağlamı içeriyor.
+
+Seçilen ajan:
+Borç Danışmanı Ajanı
+
+Cevap odağı:
+Borç ödeme oranı, aylık yük, risk seviyesi ve uygulanabilir öneriler
 ```
 
-Sistem bu soruyu borç, kredi ve taksit bağlamında değerlendirerek **Borç Danışmanı Ajanı** üzerinden cevap üretir.
+> Bu yapı, yarışmadaki **Agentic Yapılar** kriterini doğrudan destekler.
 
-Kullanıcı şu soruyu sorarsa:
+---
 
-```text
-Birikim hedefime ne kadar yakınım?
+## 🏗️ Teknik Mimari
+
+MasterFinans AI, frontend, backend proxy, finansal hesaplama motoru ve AI katmanını birlikte kullanan modüler bir MVP mimarisine sahiptir.
+
+```mermaid
+flowchart TD
+    A[Kullanıcı Verisi] --> B[Zustand Store]
+    B --> C[LocalStorage Persistence]
+    C --> D[Financial Calculation Engine]
+    D --> E[Dashboard Metrics & Charts]
+    D --> F[AI Context Builder]
+    F --> G[Express Backend Proxy]
+    G --> H[Google Gemini API]
+    H --> I[Structured AI Response]
+    I --> J[AI Analyst Cards]
+    I --> K[Monthly Report]
 ```
 
-Sistem **Birikim Hedefi Ajanı** üzerinden hedef tutar, mevcut birikim, kalan hedef ve gereken aylık birikim miktarını yorumlar.
+### Veri Akışı
 
-Bu yapı sayesinde AI cevabı daha odaklı, daha kontrollü ve daha kullanılabilir hale gelir.
-
----
-
-## Financial Simulator
-
-Uygulamada basit bir finansal senaryo simülatörü bulunur.
-
-Kullanıcı olası bir harcamayı simüle ederek bu harcamanın finansal sağlık skoruna ve aylık kalan parasına etkisini görebilir.
-
-Örnek senaryo:
-
-```text
-30.000 TL laptop satın alma
-```
-
-Simülatör şu etkileri gösterir:
-
-- Mevcut finansal sağlık skoru
-- Simüle edilmiş finansal sağlık skoru
-- Skor değişimi
-- Simüle kalan para
-- Simüle tasarruf oranı
-
-Bu özellik, kullanıcının büyük harcama kararlarını daha bilinçli değerlendirmesine yardımcı olur.
+| Aşama | Açıklama |
+|---|---|
+| 1️⃣ Kullanıcı verisi | Gelir, gider, borç ve transaction bilgileri alınır |
+| 2️⃣ State management | Veriler Zustand store üzerinde yönetilir |
+| 3️⃣ Persistence | Veriler localStorage ile kalıcı hale getirilir |
+| 4️⃣ Calculation engine | Finansal skor, oranlar ve analiz metrikleri hesaplanır |
+| 5️⃣ AI context | Hesaplanan veriler AI için anlamlı context’e dönüştürülür |
+| 6️⃣ Backend proxy | AI istekleri Express backend üzerinden Gemini API’ye iletilir |
+| 7️⃣ Structured response | AI cevabı kartlara ayrılabilecek yapıda döner |
 
 ---
 
-## Budget & Data Management
-
-Manage Data ekranı, kullanıcının finansal verilerini yönetmesi için hazırlanmıştır.
-
-Bu ekranda:
-
-- Gelir bilgisi girilebilir.
-- Gider bilgisi girilebilir.
-- Borç bilgisi girilebilir.
-- Yeni transaction eklenebilir.
-- Transaction kayıtları silinebilir.
-- Transaction kayıtları filtrelenebilir.
-- Transaction kayıtları aranabilir.
-- Transaction verileri dashboard metriklerine yansıtılır.
-- Transaction verileri AI context içine dahil edilir.
-- Veriler localStorage üzerinde saklanır.
-
-Bu yapı sayesinde kullanıcı sadece sabit örnek verilerle değil, kendi eklediği işlemlerle de uygulamayı deneyimleyebilir.
-
----
-
-## Aylık Finansal Rapor
-
-MasterFinans AI, kullanıcının finansal verilerinden aylık bir finansal rapor oluşturabilir.
-
-Rapor içinde şu alanlar yer alır:
-
-- Genel finansal durum özeti
-- Gelir ve gider dengesi
-- Borç durumu
-- Birikim hedefi analizi
-- Riskli harcama kategorileri
-- Güçlü finansal alanlar
-- İyileştirilmesi gereken noktalar
-- Gelecek ay için önerilen aksiyonlar
-
-Bu özellik, kullanıcının finansal durumunu tek ekranda anlamasını sağlar.
-
----
-
-## Güvenli Gemini Backend Proxy
+## 🛡️ Güvenli Gemini Backend Proxy
 
 Projede Gemini API doğrudan frontend üzerinden çağrılmaz.
 
-Bunun yerine şu mimari kullanılmıştır:
+```mermaid
+sequenceDiagram
+    participant U as Kullanıcı
+    participant F as React Frontend
+    participant B as Express Backend
+    participant G as Gemini API
 
-```text
-React Frontend
-      ↓
-Express Backend Proxy
-      ↓
-Google Gemini API
+    U->>F: Finansal soru sorar
+    F->>B: Finansal context + soru gönderir
+    B->>B: Validation + rate limit + prompt hazırlığı
+    B->>G: Gemini API isteği
+    G-->>B: AI cevabı
+    B-->>F: Normalize edilmiş response
+    F-->>U: Kart bazlı AI analizi gösterir
 ```
 
-Bu yapı sayesinde:
+Bu yaklaşım sayesinde:
 
 - Gemini API key frontend bundle içine girmez.
 - API key yalnızca backend `.env` dosyasında tutulur.
-- Frontend sadece backend endpointlerine istek atar.
 - CORS kontrolü backend tarafında yapılır.
 - Rate limit uygulanabilir.
 - AI cevapları backend tarafında normalize edilebilir.
-
-Bu yaklaşım, hackathon MVP seviyesinde daha güvenli ve production mimarisine daha yakın bir yapıdır.
+- Canlı ortamda frontend ve backend ayrı deploy edilebilir.
 
 ---
 
-## Teknik Mimari
+## 📊 Finansal Sağlık Skoru
 
-Genel veri akışı şu şekildedir:
+Uygulama kullanıcının finansal durumunu 0 ile 100 arasında bir skorla değerlendirir.
+
+### Skor Hesabında Kullanılan Metrikler
+
+| Metrik | Neden Önemli? |
+|---|---|
+| Aylık gelir | Kullanıcının temel finansal kapasitesini gösterir |
+| Aylık gider | Harcama yükünü gösterir |
+| Aylık kalan para | Nakit akışının sağlıklı olup olmadığını gösterir |
+| Tasarruf oranı | Kullanıcının birikim potansiyelini gösterir |
+| Borç ödeme oranı | Borç yükünün bütçeye etkisini gösterir |
+| Temel gider yükü | Zorunlu harcamaların ağırlığını gösterir |
+| Birikim hedefi | Kullanıcının hedefe ilerleme durumunu gösterir |
+
+### Skor Aralıkları
+
+| Skor | Durum | Yorum |
+|---:|---|---|
+| 🟢 80 - 100 | Sağlıklı | Bütçe dengesi güçlüdür |
+| 🟡 60 - 79 | Dengeli | Genel durum yönetilebilir seviyededir |
+| 🟠 40 - 59 | Riskli | Harcama veya borç yükü dikkat gerektirir |
+| 🔴 0 - 39 | Kritik | Finansal baskı yüksektir, aksiyon alınmalıdır |
+
+> Bu skor yatırım tavsiyesi değildir. Kullanıcıya bütçe farkındalığı kazandırmak için hazırlanmış analiz çıktısıdır.
+
+---
+
+## 🧪 Demo Akışı
+
+Jüri demosu için önerilen akış:
+
+| Süre | Ekran | Gösterilecek Değer |
+|---|---|---|
+| 0-10 sn | Landing Page | Projenin amacı ve problemi |
+| 10-25 sn | Dashboard | Gelir, gider, kalan para, finansal sağlık skoru |
+| 25-35 sn | Harcama Grafikleri | Kategori dağılımı ve riskli harcamalar |
+| 35-45 sn | Manage Data | Transaction ekleme ve verinin güncellenmesi |
+| 45-55 sn | AI Analyst | Gemini destekli finansal soru-cevap |
+| 55-60 sn | Agentic AI | Seçilen ajan ve aylık rapor gösterimi |
+
+### Denenebilecek AI Soruları
 
 ```text
-Kullanıcı Girdisi / Transaction Verisi
-              ↓
-Zustand Store
-              ↓
-LocalStorage Persistence
-              ↓
-Financial Calculation Engine
-              ↓
-Dashboard Metrics & Charts
-              ↓
-AI Context Builder
-              ↓
-Express Backend Proxy
-              ↓
-Gemini API
-              ↓
-Structured AI Response
-              ↓
-AI Analyst Cards / Monthly Report
+Bu ay finansal durumum nasıl?
+```
+
+```text
+Kredi kartı borcum bütçemi zorlar mı?
+```
+
+```text
+Birikim hedefime ulaşmak için ne yapmalıyım?
+```
+
+```text
+Hangi harcama kategorilerinde dikkatli olmalıyım?
+```
+
+```text
+Gelecek ay için bana haftalık bir finans planı çıkarır mısın?
 ```
 
 ---
 
-## Kullanılan Teknolojiler
+## 🏆 Yarışma Kriterleriyle Uyum
+
+| Kriter | Projede Karşılığı |
+|---|---|
+| ✅ **Kullanıcı Değeri** | Kişisel bütçe takibi, borç yönetimi ve birikim planlama gibi gerçek kullanıcı problemlerini hedefler |
+| ✅ **Teknik Puan** | React, Vite, Zustand, Recharts, Express backend, Gemini proxy, validation ve rate limit birlikte kullanılmıştır |
+| ✅ **Performans ve Doğruluk** | AI cevabı yalnızca serbest metne dayanmaz; önce hesaplama motoru ile üretilen finansal context kullanılır |
+| ✅ **Agentic Yapılar** | Soru tipine göre farklı finans ajanları devreye girer |
+| ✅ **Yenilikçilik** | Finansal sağlık skoru, simulator, AI analyst ve agentic yapı tek ürün deneyiminde birleşir |
+| ✅ **Kullanıcı Dostu Çalışma** | Dashboard, grafikler, kartlar, filtreler ve sade kullanıcı akışı bulunur |
+| ✅ **Takım Çalışması** | Proje bireysel geliştirilmiş; roller solo development breakdown ile ayrıştırılmıştır |
+| ✅ **Sunum ve İletişim** | README, demo akışı, canlı link ve demo videosu ile jüriye açık şekilde aktarılabilir |
+
+---
+
+## 🧰 Kullanılan Teknolojiler
 
 | Alan | Teknoloji |
 |---|---|
@@ -302,7 +336,7 @@ AI Analyst Cards / Monthly Report
 | AI Model | Google Gemini API |
 | Backend | Node.js + Express |
 | API Güvenliği | Backend Proxy Layer |
-| Backend Middleware | Helmet, CORS, Rate Limit |
+| Middleware | Helmet, CORS, Rate Limit |
 | Validation | Zod |
 | Veri Saklama | LocalStorage |
 | Dil | JavaScript |
@@ -310,7 +344,7 @@ AI Analyst Cards / Monthly Report
 
 ---
 
-## Sayfa Yapısı
+## 🗂️ Sayfa Yapısı
 
 | Route | Açıklama |
 |---|---|
@@ -321,7 +355,7 @@ AI Analyst Cards / Monthly Report
 
 ---
 
-## Proje Klasör Yapısı
+## 📁 Proje Klasör Yapısı
 
 ```text
 cepfinans-ai/
@@ -390,7 +424,12 @@ cepfinans-ai/
 
 ---
 
-## Kurulum
+## ⚙️ Kurulum ve Çalıştırma
+
+<details>
+<summary><strong>Projeyi lokal ortamda çalıştırmak için adımlar</strong></summary>
+
+<br/>
 
 Projeyi klonlayın:
 
@@ -417,31 +456,49 @@ cd server
 npm install
 ```
 
+Backend’i çalıştırın:
+
+```bash
+npm run dev
+```
+
+Frontend’i ayrı terminalde çalıştırın:
+
+```bash
+npm run dev
+```
+
+Frontend genellikle şu adreste çalışır:
+
+```text
+http://localhost:5173
+```
+
+Backend varsayılan olarak şu adreste çalışır:
+
+```text
+http://localhost:5000
+```
+
+</details>
+
 ---
 
-## Environment Variables
+## 🔐 Environment Variables
 
 ### Frontend `.env`
-
-Proje ana dizininde `.env` dosyası oluşturulabilir:
 
 ```env
 VITE_API_BASE_URL=http://localhost:5000/api
 ```
 
-Canlı ortamda örnek:
+Canlı ortam örneği:
 
 ```env
 VITE_API_BASE_URL=https://your-backend-url.onrender.com/api
 ```
 
-Bu değer tanımlanmazsa frontend varsayılan olarak local backend adresini kullanır.
-
----
-
 ### Backend `server/.env`
-
-`server` klasörü içinde `.env` dosyası oluşturulmalıdır:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
@@ -463,30 +520,15 @@ NODE_ENV=production
 
 ---
 
-## Çalıştırma
+## 🩺 Health Check
 
-Projeyi lokal ortamda çalıştırmak için iki terminal gerekir.
-
-### Terminal 1 — Backend
-
-```bash
-cd server
-npm run dev
-```
-
-Backend varsayılan olarak şu adreste çalışır:
-
-```text
-http://localhost:5000
-```
-
-Health check endpoint:
+Backend çalıştığında health check endpoint’i:
 
 ```text
 http://localhost:5000/health
 ```
 
-Beklenen örnek cevap:
+Beklenen örnek çıktı:
 
 ```json
 {
@@ -499,178 +541,63 @@ Beklenen örnek cevap:
 
 ---
 
-### Terminal 2 — Frontend
-
-```bash
-npm run dev
-```
-
-Frontend genellikle şu adreste çalışır:
-
-```text
-http://localhost:5173
-```
-
-Vite port doluysa farklı bir port verebilir. Bu durumda backend CORS ayarında ilgili portun izinli olması gerekir.
-
----
-
-## Build Alma
-
-Frontend production build almak için:
-
-```bash
-npm run build
-```
-
-Build çıktısı:
-
-```text
-dist/
-```
-
-Build önizleme için:
-
-```bash
-npm run preview
-```
-
----
-
-## Test Komutları
-
-Projede test komutları için altyapı hazırlanmıştır.
+## 🧪 Test ve Build Komutları
 
 ```bash
 npm run test
 ```
 
-veya
-
 ```bash
 npm run test:run
 ```
 
-Gelecek geliştirmelerde özellikle finansal hesaplama motoru, skor hesaplama, borç analizi ve transaction hesaplamaları için unit test kapsamı artırılabilir.
-
----
-
-## Demo Akışı
-
-1. Landing page açılır.
-3. Dashboard sayfasına geçilir.
-4. Gelir, gider, kalan para ve finansal sağlık skoru gösterilir.
-5. Harcama dağılımı grafiği ve kategori limitleri açıklanır.
-6. Borç ve birikim hedefi alanları gösterilir.
-7. AI Analyst sayfasına geçilir.
-8. Financial Simulator ile örnek büyük harcama senaryosu denenir.
-9. AI Assistant’a örnek soru sorulur:
-
-```text
-Bu ay finansal durumum nasıl?
+```bash
+npm run build
 ```
 
-10. AI cevabındaki structured response kartları gösterilir.
-11. Seçilen agent bilgisi açıklanır.
-12. Monthly Report oluşturulur.
-13. Manage Data sayfasına geçilir.
-14. Yeni transaction eklenir.
-15. Dashboard’a dönülerek metriklerin güncellendiği gösterilir.
-
----
-
-## Örnek Kullanıcı Soruları
-
-AI Analyst ekranında denenebilecek örnek sorular:
-
-```text
-Bu ay finansal durumum nasıl?
+```bash
+npm run preview
 ```
 
-```text
-Kredi kartı borcum bütçemi zorlar mı?
-```
-
-```text
-Birikim hedefime ulaşmak için ne yapmalıyım?
-```
-
-```text
-Hangi harcama kategorilerinde dikkatli olmalıyım?
-```
-
-```text
-Gelecek ay için bana haftalık bir finans planı çıkarır mısın?
-```
-
-Bu sorular farklı ajanların devreye girmesini göstermek için kullanılabilir.
+> Gelecek geliştirmelerde özellikle finansal hesaplama motoru, skor hesaplama, borç analizi ve transaction hesaplamaları için unit test kapsamı artırılabilir.
 
 ---
 
-## Neden Bu Proje?
+## 🚀 Deployment Notları
 
-MasterFinans AI, finansal takip sürecini yalnızca kayıt tutma seviyesinde bırakmaz.
+Önerilen canlı ortam yapısı:
 
-Kullanıcıya şu soruların cevabını verir:
+| Katman | Önerilen Platform |
+|---|---|
+| Frontend | Vercel / Netlify |
+| Backend | Render / Railway |
+| AI Provider | Google Gemini API |
 
-- Param bu ay nereye gidiyor?
-- Borç yüküm riskli mi?
-- Birikim hedefim gerçekçi mi?
-- Hangi harcamalarımı azaltabilirim?
-- Gelecek hafta ne yaparsam finansal durumum iyileşir?
-- Büyük bir harcama yaparsam bütçem nasıl etkilenir?
+Production ortamında dikkat edilmesi gerekenler:
 
-Bu yüzden proje sadece veri gösteren bir dashboard değil; kullanıcıyı aksiyon almaya yönlendiren AI destekli bir karar destek aracıdır.
-
----
-
-## Yarışma Kriterleriyle Uyum
-
-### Kullanıcı Değeri
-
-Uygulama, bireysel kullanıcıların günlük hayatta karşılaştığı gerçek bir problemi hedefler: kişisel bütçe takibi, borç yönetimi ve birikim planlama.
-
-Kullanıcı, karmaşık finans tabloları yerine sade grafikler, skorlar ve AI destekli önerilerle finansal durumunu anlayabilir.
+- `GEMINI_API_KEY` sadece backend ortam değişkenlerinde tutulmalıdır.
+- Frontend tarafında sadece `VITE_API_BASE_URL` kullanılmalıdır.
+- Backend `CLIENT_ORIGIN` değeri canlı frontend URL’i ile aynı olmalıdır.
+- `/health` endpoint canlı ortamda test edilmelidir.
+- AI istekleri canlı ortamda CORS hatası vermeden çalışmalıdır.
 
 ---
 
-### Teknik Yaklaşım
+## 👤 Solo Development Role Breakdown
 
-Projede frontend, backend, state management, grafik bileşenleri, local veri yönetimi, AI API entegrasyonu ve güvenli proxy mimarisi birlikte kullanılmıştır.
+Bu proje bireysel olarak geliştirilmiştir. Takım içi roller tek kişi tarafından ayrıştırılarak yürütülmüştür.
 
-AI isteklerinin doğrudan frontend’den yapılmaması, projenin teknik açıdan daha güvenli ve ölçeklenebilir düşünülmesini sağlar.
-
----
-
-### Performans ve Doğruluk
-
-Finansal skor, borç oranı, kalan para, tasarruf oranı ve kategori analizleri önce kural tabanlı hesaplama motoru ile üretilir.
-
-AI modeli bu hesaplanmış bağlamı yorumlar. Bu sayede AI’ın sayı uydurması azaltılır ve cevaplar kullanıcının mevcut finansal verisine bağlı kalır.
+| Rol | Yapılan İş |
+|---|---|
+| 🎯 Product Owner | Problem tanımı, kullanıcı akışı ve demo senaryosu oluşturuldu |
+| 🎨 Frontend Developer | React arayüzü, sayfa yapısı, dashboard, grafikler ve veri yönetimi geliştirildi |
+| 🧩 Backend Developer | Express backend, Gemini proxy, CORS, rate limit ve health endpoint hazırlandı |
+| 🧠 AI Engineer | Agent prompt yapısı, Gemini entegrasyonu ve structured AI response mantığı kuruldu |
+| 🧪 QA / Tester | Manuel testler, demo akışı, veri senaryoları ve deploy kontrolleri yapıldı |
 
 ---
 
-### Agentic Yapılar
-
-Uygulamada soru tipine göre farklı finans ajanları kullanılmaktadır.
-
-Bu yapı, tek bir genel chatbot yerine daha odaklı ve görev bazlı AI cevapları üretmeyi amaçlar.
-
----
-
-### Kullanıcı Dostu Çalışma
-
-Dashboard, grafikler, kartlar, filtreler, transaction yönetimi ve yapılandırılmış AI cevapları sayesinde kullanıcı uygulamayı teknik bilgiye ihtiyaç duymadan kullanabilir.
-
----
-
-### Yenilikçilik
-
-Proje; finansal sağlık skoru, transaction yönetimi, AI finansal asistan, agent-based prompt routing, monthly report ve financial simulator özelliklerini tek bir kişisel finans deneyiminde birleştirir.
-
----
-
-## Güvenlik ve Sorumluluk Notu
+## 🛡️ Güvenlik ve Sorumluluk Notu
 
 MasterFinans AI yatırım, hisse senedi, kripto para, altın, döviz veya kesin getiri tavsiyesi vermez.
 
@@ -684,110 +611,58 @@ Uygulama yalnızca:
 
 sağlamak için geliştirilmiştir.
 
-AI çıktıları bilgilendirme amaçlıdır. Kullanıcılar finansal kararlarını yalnızca bu çıktılara dayanarak vermemelidir.
+> AI çıktıları bilgilendirme amaçlıdır. Kullanıcılar finansal kararlarını yalnızca bu çıktılara dayanarak vermemelidir.
 
 ---
 
-## Bilinen Sınırlamalar
+## 🧩 Bilinen Sınırlamalar
 
 Bu proje hackathon MVP kapsamında geliştirilmiştir.
 
-Mevcut sınırlamalar:
-
-- Kullanıcı authentication sistemi henüz yoktur.
-- Veriler şimdilik localStorage üzerinde saklanır.
-- Gerçek banka entegrasyonu yoktur.
-- Transaction verileri gerçek finans kurumlarından otomatik çekilmez.
-- Financial simulator basit senaryo etkisi hesaplar.
-- AI cevapları bilgilendirme amaçlıdır, kesin finansal danışmanlık değildir.
-- Database entegrasyonu henüz yapılmamıştır.
-- PDF rapor export özelliği gelecek geliştirme olarak planlanmıştır.
+| Sınırlama | Açıklama |
+|---|---|
+| Authentication yok | Kullanıcı hesabı sistemi henüz eklenmemiştir |
+| LocalStorage kullanımı | Veriler şimdilik tarayıcı üzerinde saklanır |
+| Gerçek banka entegrasyonu yok | Finansal veriler banka API’lerinden otomatik çekilmez |
+| Database yok | Kullanıcı bazlı kalıcı veri saklama gelecek geliştirme olarak planlanmıştır |
+| Simulator basit | Financial simulator temel senaryo etkisi hesaplar |
+| AI bilgilendirme amaçlıdır | Kesin finansal danışmanlık değildir |
 
 Bu sınırlamalar bilinçli MVP kararlarıdır. Öncelik, kısa sürede çalışan ve kullanıcı değerini gösterebilen bir ürün ortaya çıkarmaktır.
 
 ---
 
-## Gelecek Geliştirmeler
+## 🛣️ Gelecek Geliştirmeler
 
-Proje ilerleyen aşamalarda şu özelliklerle geliştirilebilir:
-
-- Kullanıcı hesabı ve authentication
-- Database entegrasyonu
-- Kullanıcı bazlı veri saklama
-- PDF finansal rapor export
-- Daha gelişmiş transaction filtreleri
-- Tarih aralığına göre finansal analiz
-- Budget limit customization
-- Abonelik ve tekrar eden gider tespiti
-- Gelişmiş anomaly detection
-- Gerçek banka API entegrasyonu
-- Daha kapsamlı unit testler
-- Kullanıcıya özel finansal hedef önerileri
-- Mobil uyumlu deneyimin güçlendirilmesi
-- Çoklu dil desteği
-- Deployment pipeline iyileştirmeleri
-
----
-
-## Solo Development Role Breakdown
-
-Bu proje bireysel olarak geliştirilmiştir. Takım içi roller tek kişi tarafından ayrıştırılarak yürütülmüştür.
-
-| Rol | Yapılan İş |
+| Öncelik | Geliştirme |
 |---|---|
-| Product Owner | Problem tanımı, kullanıcı akışı ve demo senaryosu oluşturuldu. |
-| Frontend Developer | React arayüzü, sayfa yapısı, dashboard, grafikler ve veri yönetimi geliştirildi. |
-| Backend Developer | Express backend, Gemini proxy, CORS, rate limit ve health endpoint hazırlandı. |
-| AI Engineer | Agent prompt yapısı, Gemini entegrasyonu ve structured AI response mantığı kuruldu. |
-| QA / Tester | Manuel testler, demo akışı, veri senaryoları ve deploy kontrolleri yapıldı. |
-
-Bu yaklaşım sayesinde proje sadece arayüz seviyesinde kalmamış; ürün, teknik mimari, AI entegrasyonu ve demo deneyimi birlikte düşünülmüştür.
-
----
-
-## Deployment Notları
-
-Önerilen canlı ortam yapısı:
-
-```text
-Frontend: Vercel / Netlify
-Backend: Render / Railway
-AI Provider: Google Gemini API
-```
-
-Production ortamında dikkat edilmesi gerekenler:
-
-- `GEMINI_API_KEY` sadece backend ortam değişkenlerinde tutulmalıdır.
-- Frontend tarafında sadece `VITE_API_BASE_URL` kullanılmalıdır.
-- Backend `CLIENT_ORIGIN` değeri canlı frontend URL’i ile aynı olmalıdır.
-- `/health` endpoint canlı ortamda test edilmelidir.
-- AI istekleri canlı ortamda CORS hatası vermeden çalışmalıdır.
+| Yüksek | Kullanıcı hesabı ve authentication |
+| Yüksek | Database entegrasyonu ve kullanıcı bazlı veri saklama |
+| Orta | PDF finansal rapor export |
+| Orta | Daha gelişmiş transaction filtreleri |
+| Orta | Tarih aralığına göre finansal analiz |
+| Orta | Budget limit customization |
+| Orta | Abonelik ve tekrar eden gider tespiti |
+| Orta | Gelişmiş anomaly detection |
+| Uzun Vade | Gerçek banka API entegrasyonu |
+| Uzun Vade | Çoklu dil desteği |
+| Uzun Vade | Deployment pipeline iyileştirmeleri |
 
 ---
 
-## Örnek Production Environment
+## ✅ Sonuç
 
-### Frontend
-
-```env
-VITE_API_BASE_URL=https://your-backend-url.onrender.com/api
-```
-
-### Backend
-
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-CLIENT_ORIGIN=https://your-frontend-url.vercel.app
-NODE_ENV=production
-PORT=5000
-```
-
----
-
-## Sonuç
-
-MasterFinans AI, kişisel finans yönetimini daha anlaşılır, görsel ve aksiyon alınabilir hale getirmek için geliştirilmiş bir yapay zeka destekli finans asistanıdır.
+MasterFinans AI; kişisel finans yönetimini daha anlaşılır, görsel ve aksiyon alınabilir hale getirmek için geliştirilmiş yapay zeka destekli bir finans asistanıdır.
 
 Proje; finansal hesaplama motoru, dashboard, transaction yönetimi, Gemini backend proxy, agentic AI yapısı ve aylık raporlama özelliklerini tek bir MVP içinde birleştirir.
 
-Temel hedef, kullanıcının finansal durumunu sadece görmekle kalmayıp, ne yapması gerektiğini de daha net anlamasını sağlamaktır.
+> Temel hedef, kullanıcının finansal durumunu sadece görmekle kalmayıp, ne yapması gerektiğini de daha net anlamasını sağlamaktır.
+
+---
+
+<div align="center">
+
+### MasterFinans AI  
+**Finansal farkındalık için AI destekli karar destek aracı**
+
+</div>
