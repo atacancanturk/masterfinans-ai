@@ -295,20 +295,6 @@ Gelecek ay için bana haftalık bir finans planı çıkarır mısın?
 
 ---
 
-## 🏆 Yarışma Kriterleriyle Uyum
-
-| Kriter | Projede Karşılığı |
-|---|---|
-| ✅ **Kullanıcı Değeri** | Kişisel bütçe takibi, borç yönetimi ve birikim planlama gibi gerçek kullanıcı problemlerini hedefler |
-| ✅ **Teknik Puan** | React, Vite, Zustand, Recharts, Express backend, Gemini proxy, validation ve rate limit birlikte kullanılmıştır |
-| ✅ **Performans ve Doğruluk** | AI cevabı yalnızca serbest metne dayanmaz; önce hesaplama motoru ile üretilen finansal context kullanılır |
-| ✅ **Agentic Yapılar** | Soru tipine göre farklı finans ajanları devreye girer |
-| ✅ **Yenilikçilik** | Finansal sağlık skoru, simulator, AI analiz ve agentic yapı tek ürün deneyiminde birleşir |
-| ✅ **Kullanıcı Dostu Çalışma** | Dashboard, grafikler, kartlar, filtreler ve sade kullanıcı akışı bulunur |
-| ✅ **Takım Çalışması** | Proje bireysel geliştirilmiş; roller solo development breakdown ile ayrıştırılmıştır |
-| ✅ **Sunum ve İletişim** | README, demo akışı, canlı link ve demo videosu ile jüriye açık şekilde aktarılabilir |
-
----
 
 ## 🧰 Kullanılan Teknolojiler
 
@@ -345,7 +331,7 @@ Gelecek ay için bana haftalık bir finans planı çıkarır mısın?
 ## 📁 Proje Klasör Yapısı
 
 ```text
-cepfinans-ai/
+masterfinans-ai/
 │
 ├── server/
 │   ├── middleware/
