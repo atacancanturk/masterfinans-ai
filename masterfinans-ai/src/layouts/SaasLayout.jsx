@@ -6,11 +6,11 @@ const navItems = [
         path: "/dashboard",
     },
     {
-        label: "AI Analyst",
+        label: "Ai Analiz",
         path: "/ai-analyst",
     },
     {
-        label: "Manage Data",
+        label: "Veri Yönetimi",
         path: "/manage-data",
     },
 ];

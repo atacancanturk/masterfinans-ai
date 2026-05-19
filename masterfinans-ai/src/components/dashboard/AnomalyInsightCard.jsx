@@ -113,7 +113,7 @@ function AnomalyInsightCard({ transactions = [] }) {
 
             {totalAnomalies > 4 && (
                 <p className="mt-4 text-xs text-slate-500">
-                    İlk 4 anomali gösteriliyor. Tüm kayıtları Manage Data
+                    İlk 4 anomali gösteriliyor. Tüm kayıtları Veri Yönetimi
                     sayfasından kontrol edebilirsin.
                 </p>
             )}
